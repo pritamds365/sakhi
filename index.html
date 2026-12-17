@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#fff1f7">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Sakhi - Period Tracker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg1:#fff1f7;--bg2:#f1e6ff;--card:rgba(255,255,255,.9);--tx:#3a1f33;--mut:#8a6b80;--bd:#f6d3e3;--pr:#ec4f8a;--pr2:#a66bf0;--prt:#fff;--grad:linear-gradient(135deg,#ff7eb3,#a66bf0);--per:#f0457f;--pred:#ffc9dd;--fer:#e6d8ff;--ovu:#9a67f0;--sof:#fbe1ec;--warn:#fff0d9;--warnt:#8a5200;--okb:#dff7ec;--sh:0 6px 24px rgba(236,79,138,.12);color-scheme:light}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;color:var(--tx);font-family:Poppins,"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;font-size:15px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+#app{position:fixed;inset:0;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 10px}h3{font-size:14px;margin:16px 0 8px}
+.mut{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:18px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
+.shell{display:flex;flex-direction:column;height:100%}
+.main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:6px 16px 22px}
+#app>.main{height:100%;padding-top:14px}
+.main>*+*{margin-top:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.shell>.hd{flex:none;flex-wrap:nowrap;padding:14px 16px 8px}
+.hd h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#stat{white-space:nowrap;font-size:11.5px;color:var(--mut);background:var(--card);border:1px solid var(--bd);padding:4px 12px;border-radius:99px}
+.side{flex:none;z-index:5;background:var(--card);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(10px)}
+.kb .side{display:none}
+.nv{display:flex;gap:4px}
+.nv button{flex:1;border:0;background:none;color:var(--mut);padding:6px 2px 5px;font-size:11px;line-height:1.3;border-radius:16px;min-width:0}
+.nv button span{display:block;font-size:22px;line-height:1.2}
+.nv button.on{color:var(--pr);font-weight:600;background:var(--sof)}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:10px 16px;transition:.15s}
+button:active{transform:scale(.96);opacity:.88}
+button.p{background:var(--grad);color:#fff;border:0;font-weight:600;box-shadow:0 4px 14px rgba(236,79,138,.3)}
+button.dg{color:#d92d20;border-color:#f4b4ae}
+button.w{width:100%}
+input,textarea,select{font:inherit;width:100%;padding:11px 14px;border-radius:14px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);outline:0}
+input:focus,textarea:focus{border-color:var(--pr)}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 4px;font-weight:500}
+label.ck{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--tx);cursor:pointer}
+label.ck input{width:18px;height:18px;accent-color:var(--pr);padding:0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:90px}
+.g2{display:grid;grid-template-columns:1fr;gap:14px}
+.hero{display:flex;gap:14px;align-items:center;background:var(--grad);color:#fff;border:0}
+.hero .mut{color:rgba(255,255,255,.85)}
+.hero button{width:100%;background:rgba(255,255,255,.95);color:#c2336f;border:0;font-weight:600}
+.hero button.o{background:rgba(255,255,255,.2);color:#fff}
+.big{font-size:20px;font-weight:700;line-height:1.25}
+.ring{width:112px;height:112px;flex:none}
+.rb{fill:none;stroke:rgba(255,255,255,.3);stroke-width:11}
+.rf{fill:none;stroke:#fff;stroke-width:11;stroke-linecap:round}
+.rn{fill:#fff;font-size:34px;font-weight:700}.rl{fill:#fff;font-size:10px;opacity:.9}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--sof);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--pr)}
+.ban{border-radius:14px;padding:11px 14px;font-size:14px;background:var(--fer)}
+.ban.w{background:var(--warn);color:var(--warnt)}.ban.o{background:var(--okb)}
+.ban a{color:var(--pr);font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.cal .h{font-size:12px;color:var(--mut);padding:4px 0;font-weight:500}
+.c{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:14px;cursor:pointer;border:2px solid transparent;position:relative;max-height:64px;margin:auto;width:100%}
+.c:hover{border-color:var(--pr2)}
+.c.e{visibility:hidden}
+.c.per{background:var(--per);color:#fff}.c.pred{background:var(--pred)}.c.fer{background:var(--fer)}.c.ovu{background:var(--ovu);color:#fff}
+.c.today{border-color:var(--tx);font-weight:700}
+.c.lg::after{content:"";position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-top:14px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-2px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.top button{padding:6px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 15px;border-radius:99px;font-size:13px}
+.chip.on{background:var(--grad);color:#fff;border-color:transparent}
+.ov{position:fixed;inset:0;background:rgba(40,10,35,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px)}
+.sheet{animation:up .22s ease;background:var(--bg1);width:100%;max-height:92%;overflow:auto;border-radius:26px 26px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:10px;overflow-x:auto}
+.bar{flex:1;min-width:30px;background:var(--grad);border-radius:8px 8px 0 0;color:#fff;font-size:11px;text-align:center;padding-top:2px}
+.bar.o{background:#f0a030}
+details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;font-weight:600;font-size:14px}details p{margin:8px 0 0;color:var(--mut)}
+textarea.ex{height:110px;font-size:11px;font-family:monospace}
+.disc,.foot{text-align:center;font-size:12px;color:var(--mut)}
+.foot b{color:var(--pr)}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg1);padding:10px 18px;border-radius:99px;font-size:13px;z-index:30;display:none;max-width:90%}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.err{color:#d92d20;font-size:13px;min-height:20px;margin:8px 0 0}
+.auth{display:flex;flex-direction:column;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ah{flex:none;background:var(--grad);color:#fff;padding:34px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.ah h1{color:#fff;font-size:30px}.ah li{margin:6px 0;list-style:none}.ah ul{padding:0;margin:14px 0 0}
+.af{flex:1 0 auto;padding:24px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
+.af .card{width:100%;max-width:400px}
+.tabs{display:flex;gap:6px;background:var(--sof);padding:4px;border-radius:14px;margin-bottom:6px}
+.tabs button{flex:1;border:0;background:none}.tabs button.on{background:var(--grad);color:#fff}
+.demo{font-size:12px;background:var(--warn);color:var(--warnt);padding:8px 12px;border-radius:12px;max-width:400px}
+#rp{display:none}
+@media print{
+ @page{size:A4;margin:9mm;@bottom-center{content:"Sakhi · Page " counter(page) " of " counter(pages);font:9px Arial,sans-serif;color:#9a6a85}}
+ *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ html,body{background:#fff!important;height:auto!important;overflow:visible!important}
+ body>*:not(#rv){display:none!important}
+ #rv{position:static!important;display:block!important;background:#fff!important;padding:0!important;overflow:visible!important}
+ #rv .tb{display:none!important}
+ #rv .paper{box-shadow:none!important;margin:0!important;max-width:none!important;width:auto!important;border-radius:0!important;zoom:1!important}
+ .rfr{position:fixed!important;top:0;left:0;right:0;bottom:0}
+}
+
+.rv{position:fixed;inset:0;z-index:40;background:#3a1f33f2;overflow:auto;padding:0 0 30px}
+.rv .tb{position:sticky;top:0;z-index:2;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:#2a1030}
+.rv .tb button{border:0}
+.paper{position:relative;background:#fff;color:#2b1a26;width:794px;max-width:none;margin:14px auto;box-shadow:0 10px 40px rgba(0,0,0,.4);border-radius:6px;font-family:Poppins,"Hind Siliguri",Arial,sans-serif;font-size:12px;line-height:1.5}
+.rfr{position:absolute;inset:0;border:3px double #c2336f;border-radius:4px;pointer-events:none;z-index:3}
+.rfr::before{content:"";position:absolute;inset:4px;border:1px solid #d9a6f5;border-radius:2px}
+.rfr i{position:absolute;width:20px;height:20px;background:#fff;color:#c2336f;font-style:normal;font-size:14px;line-height:20px;text-align:center}
+.rfr i:nth-child(1){top:-2px;left:-2px}.rfr i:nth-child(2){top:-2px;right:-2px}.rfr i:nth-child(3){bottom:-2px;left:-2px}.rfr i:nth-child(4){bottom:-2px;right:-2px}
+.paper table.pg{width:100%;table-layout:fixed;border-collapse:collapse}.paper table.pg>thead>tr>td,.paper table.pg>tfoot>tr>td,.paper table.pg>tbody>tr>td{padding:0;border:0}
+.paper .sp{height:7mm}.pad{padding:0 9mm}
+.ph{background:linear-gradient(120deg,#ec4f8a,#a66bf0);color:#fff;border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ph h1{margin:0;font-size:22px;color:#fff;background:none;-webkit-text-fill-color:#fff}.ph small{opacity:.9;font-size:11px}
+.ph .ro{text-align:right;font-size:10px;opacity:.95}
+.pc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0;border:1px solid #f0cfe0;border-radius:12px;padding:10px 12px;background:#fff7fb}
+.pc b{display:block;font-size:9px;color:#a2557d;text-transform:uppercase;letter-spacing:.6px}.pc span{font-size:13px;font-weight:600}
+.pt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.pt div{border:1px solid #ecd2f6;border-radius:12px;padding:9px 6px;text-align:center;background:linear-gradient(180deg,#fff,#faf3ff);break-inside:avoid}
+.pt b{display:block;font-size:19px;color:#c2336f;line-height:1.2}.pt small{font-size:9.5px;color:#7a5a70}
+.paper h2{margin:16px 0 7px;font-size:13px;color:#c2336f;display:flex;align-items:center;gap:8px;break-after:avoid}
+.paper h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#f5b5d1,transparent)}
+.paper table.t{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #f0cfe0;border-radius:10px;overflow:hidden}
+.paper table.t th{background:#fde7f0;color:#8a2a5a;font-size:10px;padding:6px 7px;text-align:left}
+.paper table.t td{padding:5px 7px;font-size:10.5px;border-top:1px solid #f6e1ec;vertical-align:top}
+.paper table.t tr:nth-child(even) td{background:#fcf6fa}.paper table.t tr{break-inside:avoid}
+.pn{border-radius:12px;padding:9px 12px;font-size:11px;margin:8px 0;break-inside:avoid}
+.pn.w{background:#fff0d9;color:#7a4a00;border:1px solid #f3d29a}.pn.o{background:#e3f8ee;color:#14573f;border:1px solid #b6e6cf}.pn.i{background:#f3ebff;color:#4a2a80;border:1px solid #d9c6f7}
+.sb{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:10.5px}.sb span{width:92px}.sb em{flex:1;height:9px;background:#f6e3ee;border-radius:9px;overflow:hidden;display:block}.sb em i{display:block;height:100%;background:linear-gradient(90deg,#ff7eb3,#a66bf0);border-radius:9px}
+.pf{margin:16px 0 4px;text-align:center;font-size:9.5px;color:#8a6b80;border-top:1px dashed #e7bcd2;padding-top:8px}
+.kp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kp div{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.kp b{display:block;font-size:26px;color:var(--pr);line-height:1.1}.kp small{color:var(--mut);font-size:12px}
+.at{width:100%;border-collapse:collapse;font-size:13px}.at th{text-align:left;color:var(--mut);font-size:11px;font-weight:600;padding:8px 6px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.at td{padding:9px 6px;border-bottom:1px solid var(--bd);vertical-align:middle}.at tr.dl td{opacity:.8}
+@media (max-width:699px){.at thead{display:none}.at,.at tbody{display:block}.at tr{display:block;border:1px solid var(--bd);border-radius:16px;padding:10px 12px;margin-bottom:10px;background:var(--card)}.at td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:4px 0;text-align:right}.at td::before{content:attr(data-l);color:var(--mut);font-size:11px;font-weight:600;text-align:left;flex:none}.at td:first-child{display:none}.at td:last-child{justify-content:flex-end;padding-top:8px}.at td:last-child::before{content:none}}
+.tw{overflow-x:auto}.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:600;white-space:nowrap}
+.pill.a{background:var(--okb);color:#0d6b49}.pill.d{background:#fde2df;color:#b42318}
+.sm{padding:5px 10px;font-size:12px;border-radius:10px}
+.sc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.sc button{white-space:nowrap}
+.mini{display:flex;align-items:flex-end;gap:5px;height:90px;margin-top:8px}.mini div{flex:1;background:var(--grad);border-radius:5px 5px 0 0;min-height:3px;position:relative}.mini div span{position:absolute;top:-15px;left:0;right:0;text-align:center;font-size:10px;color:var(--mut)}
+.mlab{display:flex;gap:5px;font-size:9px;color:var(--mut)}.mlab span{flex:1;text-align:center}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+.catbar{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.catbar .chip{white-space:nowrap;flex:none;padding:8px 14px}
+:root{--p0:#d9f5e6;--p1:#fff0b8;--p2:#ffc896;--p3:#f0457f}
+.c.p0{background:var(--p0)}.c.p1{background:var(--p1)}.c.p2{background:var(--p2)}.c.p3{background:var(--p3);color:#fff}
+.c.lp::before{content:"🩸";position:absolute;top:0;right:2px;font-size:9px}
+.lk{color:var(--pr);font-weight:600;text-decoration:none;font-size:13px}
+.big2{font-size:32px;font-weight:700;line-height:1.1}
+.dd{position:relative}
+.ddb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:11px 14px;border-radius:14px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx)}
+.ddb i{font-style:normal;color:var(--pr)}
+.ddl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:15;background:var(--bg1);border:1px solid var(--bd);border-radius:16px;box-shadow:0 10px 30px rgba(236,79,138,.22);padding:6px;max-height:260px;overflow:auto}
+.ddl[hidden]{display:none}
+.ddo{padding:10px 12px;border-radius:12px;cursor:pointer;font-size:14px}
+.ddo:hover{background:var(--sof)}
+.ddo.on{background:var(--grad);color:#fff}
+.card:has(.ddl:not([hidden])){position:relative;z-index:5}
+.c{max-width:64px}
+@media (max-width:339px){.hero{flex-direction:column;text-align:center}.hero .row{justify-content:center}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="rp"></div>
+<div id="toast"></div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+var $=function(s){return document.querySelector(s)};
+var DAY=86400000,MN=["January","February","March","April","May","June","July","August","September","October","November","December"],WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var SYM=["Cramps","Headache","Back pain","Bloating","Fatigue","Nausea","Acne","Cravings"],MOOD=["😊 Happy","😐 Neutral","😠 Irritable","😢 Sad","😰 Anxious"],FLOW=["Light","Medium","Heavy"];
+var ls={get:function(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function pd(s){var a=s.split("-").map(Number);return new Date(a[0],a[1]-1,a[2])}
+function add(s,n){var d=pd(s);d.setDate(d.getDate()+n);return ymd(d)}
+function diff(a,b){return Math.round((pd(a)-pd(b))/DAY)}
+function fmt(s){var d=pd(s);return MN[d.getMonth()].slice(0,3)+" "+d.getDate()}
+function fmtL(s){var d=pd(s);return d.getDate()+" "+MN[d.getMonth()]+" "+d.getFullYear()}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rnd(){return Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+var lang=ls.get("pt_lang","en");
+var MB=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"],MS=["জানু","ফেব্রু","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টে","অক্টো","নভে","ডিসে"];
+var BN={"Your private period and cycle companion.":"আপনার ব্যক্তিগত পিরিয়ড ও সাইকেল সঙ্গী।","Smart cycle and ovulation predictions":"স্মার্ট সাইকেল ও ওভুলেশন পূর্বাভাস","Daily symptoms, mood and health log":"প্রতিদিনের লক্ষণ, মুড ও স্বাস্থ্য লগ","Period and pill reminders":"পিরিয়ড ও পিলের রিমাইন্ডার","Doctor-ready PDF reports":"ডাক্তারকে দেখানোর PDF রিপোর্ট","Access your data from any device":"যেকোনো ডিভাইস থেকে আপনার ডেটা দেখুন",
+"Demo mode: data stays in this browser. Set API_URL to store data on your server for every device.":"ডেমো মোড: ডেটা শুধু এই ব্রাউজারে থাকে। সব ডিভাইসে পেতে সার্ভার সংযোগ করুন।",
+"Sign in":"সাইন ইন","Create account":"অ্যাকাউন্ট খুলুন","Full name":"পুরো নাম","Email":"ইমেইল","Password (min. 6 characters)":"পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)","Confirm password":"পাসওয়ার্ড আবার দিন","Create my account":"আমার অ্যাকাউন্ট খুলুন","Please wait…":"অপেক্ষা করুন…","Loading…":"লোড হচ্ছে…",
+"Enter a valid email address.":"সঠিক ইমেইল দিন।","Please enter your name.":"আপনার নাম দিন।","Password must be at least 6 characters.":"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।","Passwords do not match.":"দুই পাসওয়ার্ড মেলেনি।","Enter your password.":"পাসওয়ার্ড দিন।","Server error. Please try again.":"সার্ভারে সমস্যা হয়েছে। আবার চেষ্টা করুন।","Incorrect email or password.":"ইমেইল বা পাসওয়ার্ড ভুল।","An account with this email already exists.":"এই ইমেইলে আগেই অ্যাকাউন্ট আছে।","Too many attempts. Try again in 15 minutes.":"অনেকবার চেষ্টা হয়েছে। ১৫ মিনিট পর আবার চেষ্টা করুন।","Session expired. Please sign in again.":"সেশন শেষ হয়েছে। আবার সাইন ইন করুন।","Session expired.":"সেশন শেষ হয়েছে।","Session expired":"সেশন শেষ হয়েছে","Enter a valid name and email.":"সঠিক নাম ও ইমেইল দিন।","Data is too large to save.":"ডেটা সেভ করার জন্য অনেক বড়।","Invalid data.":"ডেটা সঠিক নয়।","New password must be at least 6 characters.":"নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।","Current password is incorrect.":"বর্তমান পাসওয়ার্ড ভুল।","Password is incorrect.":"পাসওয়ার্ড ভুল।",
+"Design by Pritam":"ডিজাইন বাই প্রীতম","Design by":"ডিজাইন বাই","Pritam":"প্রীতম","Home":"হোম","Calendar":"ক্যালেন্ডার","Insights":"ইনসাইটস","Learn":"শিখুন","Profile":"প্রোফাইল",
+"For information and tracking only. Not a substitute for medical advice. Predictions are estimates and must not be used as birth control.":"শুধু তথ্য ও ট্র্যাকিংয়ের জন্য। এটি ডাক্তারের পরামর্শের বিকল্প নয়। পূর্বাভাস অনুমান মাত্র, গর্ভনিরোধের উপায় হিসেবে ব্যবহার করবেন না।",
+"Server sync on":"সার্ভার সিঙ্ক চালু","Demo mode: saved in this browser":"ডেমো মোড: এই ব্রাউজারে সেভ হচ্ছে","Saving…":"সেভ হচ্ছে…","Saved to server":"সার্ভারে সেভ হয়েছে","Could not save":"সেভ করা যায়নি",
+"Period":"পিরিয়ড","Fertile window":"ফার্টাইল উইন্ডো","Follicular phase":"ফলিকুলার ফেজ","Luteal phase":"লিউটিয়াল ফেজ",
+"Rest well, stay hydrated and eat iron-rich foods like spinach, lentils and eggs. A gentle walk or a warm compress can ease cramps.":"ভালো করে বিশ্রাম নিন, প্রচুর পানি পান করুন এবং পালং শাক, ডাল, ডিমের মতো আয়রনসমৃদ্ধ খাবার খান। হালকা হাঁটা বা গরম সেঁক ব্যথা কমাতে পারে।",
+"Energy is usually higher now. Keep meals balanced with fruit, vegetables and protein.":"এই সময়ে সাধারণত শক্তি বেশি থাকে। খাবারে ফল, সবজি ও প্রোটিন রাখুন।",
+"Energy builds up in this phase, a great time for exercise and new projects.":"এই ফেজে শক্তি বাড়ে, ব্যায়াম ও নতুন কাজ শুরুর ভালো সময়।",
+"PMS can appear now. Cut back on caffeine and salt, and prioritise sleep.":"এখন PMS দেখা দিতে পারে। ক্যাফেইন ও লবণ কমান এবং ঘুমকে গুরুত্ব দিন।",
+"CYCLE DAY":"সাইকেল দিন","Period expected today":"আজ পিরিয়ড হওয়ার কথা","Welcome 🌸":"স্বাগতম 🌸","Log your first period to start getting predictions.":"পূর্বাভাস পেতে আপনার প্রথম পিরিয়ড লগ করুন।","Period started today":"আজ পিরিয়ড শুরু হয়েছে","Log today":"আজকের লগ",
+"Reminder: have you taken today’s pill or medicine?":"রিমাইন্ডার: আজকের পিল বা ওষুধ খেয়েছেন?","Mark as taken":"খেয়েছি","Your cycles look irregular. If this continues, please consult a doctor.":"আপনার সাইকেল অনিয়মিত মনে হচ্ছে। এরকম চলতে থাকলে ডাক্তারের পরামর্শ নিন।",
+"Today’s tip":"আজকের টিপ","Coming up":"আসছে","Next period:":"পরবর্তী পিরিয়ড:","Ovulation:":"ওভুলেশন:","Fertile window:":"ফার্টাইল উইন্ডো:",
+"Avg. cycle (days)":"গড় সাইকেল (দিন)","Avg. period (days)":"গড় পিরিয়ড (দিন)","Periods logged":"লগ করা পিরিয়ড","Days logged":"লগ করা দিন","Last cycle (days)":"শেষ সাইকেল (দিন)",
+"Sun":"রবি","Mon":"সোম","Tue":"মঙ্গল","Wed":"বুধ","Thu":"বৃহ","Fri":"শুক্র","Sat":"শনি","Predicted period":"সম্ভাব্য পিরিয়ড","Ovulation":"ওভুলেশন",
+"Tap any date to log your period, flow, symptoms, mood, sleep, water, weight and notes.":"যেকোনো তারিখে ট্যাপ করে পিরিয়ড, ফ্লো, লক্ষণ, মুড, ঘুম, পানি, ওজন ও নোট লগ করুন।",
+"Period day":"পিরিয়ডের দিন","Flow":"ফ্লো","Symptoms":"লক্ষণ","Mood":"মুড","Sleep (hours)":"ঘুম (ঘণ্টা)","Water (glasses)":"পানি (গ্লাস)","Weight (kg)":"ওজন (কেজি)","Took pill / medicine":"পিল / ওষুধ খেয়েছি","Notes":"নোট","Save":"সেভ করুন",
+"Light":"হালকা","Medium":"মাঝারি","Heavy":"ভারী","Cramps":"তলপেটে ব্যথা","Headache":"মাথাব্যথা","Back pain":"পিঠব্যথা","Bloating":"ফোলাভাব","Fatigue":"ক্লান্তি","Nausea":"বমিভাব","Acne":"ব্রণ","Cravings":"খাবারের ইচ্ছা","Happy":"ভালো","Neutral":"স্বাভাবিক","Irritable":"খিটখিটে","Sad":"মন খারাপ","Anxious":"দুশ্চিন্তা",
+"Period start logged":"পিরিয়ড শুরু লগ হয়েছে","Saved":"সেভ হয়েছে","Password updated":"পাসওয়ার্ড বদলানো হয়েছে","Logs cleared":"লগ মুছে ফেলা হয়েছে","Account deleted":"অ্যাকাউন্ট ডিলিট হয়েছে","Enter your password":"পাসওয়ার্ড দিন",
+"Cycle insights":"সাইকেল ইনসাইটস","Your cycles look fairly regular.":"আপনার সাইকেল মোটামুটি নিয়মিত।","Log at least 3 periods to detect irregular cycles.":"অনিয়ম বোঝার জন্য কমপক্ষে ৩টি পিরিয়ড লগ করুন।","Cycle length (days)":"সাইকেলের দৈর্ঘ্য (দিন)","Health snapshot":"স্বাস্থ্যের সারসংক্ষেপ","Avg. sleep:":"গড় ঘুম:","Avg. water:":"গড় পানি:","Top symptoms:":"বেশি হওয়া লক্ষণ:","PDF report":"PDF রিপোর্ট","Create a clean report of your cycles, symptoms and logs to share with your doctor.":"ডাক্তারকে দেখানোর জন্য আপনার সাইকেল, লক্ষণ ও লগের একটি পরিষ্কার রিপোর্ট বানান।","Download PDF report":"PDF রিপোর্ট ডাউনলোড",
+"Cycle phases":"সাইকেলের ফেজ","Menstrual:":"মাসিক (পিরিয়ড):","the uterine lining sheds.":"জরায়ুর আস্তর ঝরে যায়।","Follicular:":"ফলিকুলার:","an egg matures and energy rises.":"ডিম্বাণু পরিপক্ব হয় ও শক্তি বাড়ে।","the egg is released.":"ডিম্বাণু নির্গত হয়।","Luteal:":"লিউটিয়াল:","the body prepares for the next period; PMS may appear.":"শরীর পরবর্তী পিরিয়ডের জন্য তৈরি হয়, PMS দেখা দিতে পারে।",
+"Health and nutrition":"স্বাস্থ্য ও খাবার","Iron: spinach, lentils, eggs, fish":"আয়রন: পালং, ডাল, ডিম, মাছ","Magnesium: nuts, bananas":"ম্যাগনেসিয়াম: বাদাম, কলা","8 to 10 glasses of water a day":"দিনে ৮ থেকে ১০ গ্লাস পানি","Regular sleep and light exercise":"নিয়মিত ঘুম ও হালকা ব্যায়াম","Limit caffeine and salt before your period":"পিরিয়ডের আগে ক্যাফেইন ও লবণ কমান","Frequently asked questions":"সাধারণ প্রশ্ন",
+"What is a normal cycle length?":"স্বাভাবিক সাইকেল কত দিনের?","Typically 21 to 35 days, with bleeding lasting 2 to 7 days.":"সাধারণত ২১ থেকে ৩৫ দিন, আর রক্তপাত ২ থেকে ৭ দিন চলে।",
+"When does ovulation happen?":"ওভুলেশন কখন হয়?","Usually about 14 days before the next period starts, but it varies from person to person.":"সাধারণত পরবর্তী পিরিয়ড শুরুর প্রায় ১৪ দিন আগে, তবে সবার ক্ষেত্রে এক নয়।",
+"When should I see a doctor?":"কখন ডাক্তার দেখাবেন?","If periods stop for 3 months or more, bleeding is very heavy, pain is severe, or cycles are very irregular.":"পিরিয়ড ৩ মাস বা তার বেশি বন্ধ থাকলে, অতিরিক্ত রক্তপাত বা তীব্র ব্যথা হলে, অথবা সাইকেল খুব অনিয়মিত হলে।",
+"How can I ease period cramps?":"পিরিয়ডের ব্যথা কমাতে কী করবেন?","Try a warm compress, light exercise, plenty of water and rest. See a doctor if pain is unbearable.":"গরম সেঁক, হালকা ব্যায়াম, প্রচুর পানি ও বিশ্রাম নিন। ব্যথা অসহ্য হলে ডাক্তার দেখান।",
+"How accurate are predictions?":"পূর্বাভাস কতটা নির্ভুল?","They are estimates based on your average past cycles. The more you log, the better they get.":"এটি আপনার আগের সাইকেলের গড়ের ওপর ভিত্তি করা অনুমান। যত বেশি লগ করবেন, তত ভালো হবে।",
+"Account":"অ্যাকাউন্ট","Sign out":"সাইন আউট","Preferences":"পছন্দ","Daily pill / medicine reminder":"প্রতিদিনের পিল / ওষুধের রিমাইন্ডার","Language":"ভাষা","Change password":"পাসওয়ার্ড বদলান","Current password":"বর্তমান পাসওয়ার্ড","New password":"নতুন পাসওয়ার্ড","Update password":"পাসওয়ার্ড আপডেট করুন","Privacy and data":"প্রাইভেসি ও ডেটা",
+"Your data is tied to your account and protected by your password (stored only as a salted hash). Only you can see it.":"আপনার ডেটা আপনার অ্যাকাউন্টের সাথে যুক্ত এবং পাসওয়ার্ড দিয়ে সুরক্ষিত (পাসওয়ার্ড শুধু হ্যাশ করা অবস্থায় থাকে)। শুধু আপনিই দেখতে পারেন।",
+"Clear all logs":"সব লগ মুছুন","Delete account":"অ্যাকাউন্ট ডিলিট","Enter your password to confirm":"কনফার্ম করতে পাসওয়ার্ড দিন","Delete account permanently":"অ্যাকাউন্ট চিরতরে ডিলিট করুন",
+"Clear all your period dates and daily logs? This cannot be undone.":"আপনার সব পিরিয়ডের তারিখ ও দৈনিক লগ মুছে ফেলবেন? এটা আর ফেরানো যাবে না।","Delete your account and all data permanently?":"আপনার অ্যাকাউন্ট ও সব ডেটা চিরতরে ডিলিট করবেন?",
+"Sakhi Period Report":"Sakhi পিরিয়ড রিপোর্ট","Summary":"সারসংক্ষেপ","Average cycle":"গড় সাইকেল","Average period":"গড় পিরিয়ড","Next period":"পরবর্তী পিরিয়ড","Avg. sleep":"গড় ঘুম","Avg. water":"গড় পানি","Period history":"পিরিয়ডের ইতিহাস","Start date":"শুরুর তারিখ","Period length":"পিরিয়ডের দৈর্ঘ্য","Cycle length":"সাইকেলের দৈর্ঘ্য","No periods logged":"কোনো পিরিয়ড লগ নেই","Date":"তারিখ","Weight":"ওজন","Sleep":"ঘুম","Water":"পানি","Note:":"নোট:","cycles appear irregular.":"সাইকেল অনিয়মিত মনে হচ্ছে।",
+"Forgot password?":"পাসওয়ার্ড ভুলে গেছেন?","Forgot password":"পাসওয়ার্ড ভুলে গেছি","Enter your email to see your security question.":"আপনার সিকিউরিটি প্রশ্ন দেখতে ইমেইল দিন।","Next":"পরবর্তী","Your answer":"আপনার উত্তর","New password (min. 6 characters)":"নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)","Reset password":"পাসওয়ার্ড রিসেট করুন","Back to sign in":"সাইন ইনে ফিরুন","Security question (for password reset)":"সিকিউরিটি প্রশ্ন (পাসওয়ার্ড রিসেটের জন্য)","You will need this answer if you forget your password. It is not case-sensitive.":"পাসওয়ার্ড ভুলে গেলে এই উত্তর লাগবে। ছোট বা বড় হাতের অক্ষর নিয়ে চিন্তা নেই।","Enter your security answer.":"সিকিউরিটি প্রশ্নের উত্তর দিন।","Choose a security question.":"একটি সিকিউরিটি প্রশ্ন বেছে নিন।","Security answer is incorrect.":"সিকিউরিটি উত্তর ঠিক নয়।","No account found with this email.":"এই ইমেইলে কোনো অ্যাকাউন্ট পাওয়া যায়নি।","No security question is set for this account, so the password cannot be reset.":"এই অ্যাকাউন্টে সিকিউরিটি প্রশ্ন দেওয়া নেই, তাই পাসওয়ার্ড রিসেট করা যাবে না।","Password reset":"পাসওয়ার্ড রিসেট হয়েছে",
+"What is the name of your first pet?":"আপনার প্রথম পোষা প্রাণীর নাম কী?","In which town or village were you born?":"আপনি কোন শহর বা গ্রামে জন্মেছেন?","What is your mother's first name?":"আপনার মায়ের নাম কী?","What was the name of your first school?":"আপনার প্রথম স্কুলের নাম কী?","What is your favourite food?":"আপনার প্রিয় খাবার কী?","What is the name of your best childhood friend?":"ছোটবেলার সবচেয়ে কাছের বন্ধুর নাম কী?",
+"Security question":"সিকিউরিটি প্রশ্ন","Used to reset your password if you forget it.":"পাসওয়ার্ড ভুলে গেলে রিসেট করতে কাজে লাগে।","Save security question":"সিকিউরিটি প্রশ্ন সেভ করুন","Security question saved":"সিকিউরিটি প্রশ্ন সেভ হয়েছে","Enter your answer":"উত্তর দিন","Set a security question so you can reset your password if you forget it.":"পাসওয়ার্ড ভুলে গেলে রিসেট করতে একটি সিকিউরিটি প্রশ্ন সেট করুন।","Set now":"এখনই সেট করুন",
+"Cycle":"সাইকেল","Pregnancy chance":"গর্ভধারণের সম্ভাবনা","Pregnancy chance today":"আজ গর্ভধারণের সম্ভাবনা","Next 14 days":"আগামী ১৪ দিন","Very low":"খুব কম","Low":"কম","High":"বেশি","if unprotected sex today":"আজ সুরক্ষা ছাড়া মিলনে","Logged period":"লগ করা পিরিয়ড","Pregnancy chance (unprotected sex this day):":"গর্ভধারণের সম্ভাবনা (এই দিনে সুরক্ষা ছাড়া মিলনে):","Log your period to see pregnancy chances.":"গর্ভধারণের সম্ভাবনা দেখতে আপনার পিরিয়ড লগ করুন।",
+"Chances are estimates for unprotected sex, based on your cycle history. No day is 100% safe: sperm can survive up to 5 days and ovulation can shift. This is not birth control. Condoms also protect against infections.":"এগুলো আপনার সাইকেলের ইতিহাস থেকে করা অনুমান (সুরক্ষা ছাড়া মিলনের ক্ষেত্রে)। কোনো দিনই ১০০% নিরাপদ নয়: শুক্রাণু ৫ দিন পর্যন্ত বেঁচে থাকতে পারে এবং ওভুলেশন আগে-পরে হতে পারে। এটি জন্মনিয়ন্ত্রণের উপায় নয়। কনডম সংক্রমণ থেকেও সুরক্ষা দেয়।",
+"Which days are safe to have sex without getting pregnant?":"কোন দিনগুলোতে মিলনে গর্ভধারণের ঝুঁকি কম?","No day is completely safe. The chance is lowest in the second half of the cycle after ovulation and in the first days of a regular cycle, and highest in the 2 days before ovulation and on ovulation day. Cycles vary, so use a condom or other contraception if you want to avoid pregnancy.":"কোনো দিনই পুরোপুরি নিরাপদ নয়। ওভুলেশনের পর সাইকেলের দ্বিতীয় অর্ধে এবং নিয়মিত সাইকেলের প্রথম কয়েক দিনে সম্ভাবনা সবচেয়ে কম, আর ওভুলেশনের আগের ২ দিন ও ওভুলেশনের দিন সবচেয়ে বেশি। সাইকেল বদলাতে পারে, তাই গর্ভধারণ এড়াতে চাইলে কনডম বা অন্য জন্মনিয়ন্ত্রণ ব্যবহার করুন।",
+"When is the chance of pregnancy highest?":"কখন গর্ভধারণের সম্ভাবনা সবচেয়ে বেশি?","In studies of healthy couples, the chance is about 10% five days before ovulation, rising to about 27 to 33% in the 2 days before ovulation and on ovulation day, and close to zero after ovulation.":"সুস্থ দম্পতিদের ওপর গবেষণায় ওভুলেশনের ৫ দিন আগে সম্ভাবনা প্রায় ১০%, ওভুলেশনের আগের ২ দিন ও ওভুলেশনের দিন প্রায় ২৭ থেকে ৩৩%, আর ওভুলেশনের পর প্রায় শূন্য।",
+"Current password (only needed to change email)":"বর্তমান পাসওয়ার্ড (শুধু ইমেইল বদলাতে লাগবে)","Save changes":"পরিবর্তন সেভ করুন","Profile updated":"প্রোফাইল আপডেট হয়েছে","Nothing to change":"বদলানোর কিছু নেই","Edit profile":"প্রোফাইল এডিট"};
+var PT=[[/^Hello, ([\s\S]*)$/,"হ্যালো, $1"],[/^Next period in (\d+) days?$/,"পরবর্তী পিরিয়ড $1 দিন পরে"],[/^Period (\d+) days? late$/,"পিরিয়ড $1 দিন দেরি"],[/^Expected ([\s\S]*)$/,"সম্ভাব্য তারিখ: $1"],
+[/^Reminder: your period is expected (?:today|in (\d+) days?)\. Get your essentials ready\.$/,function(m,n){return n?"রিমাইন্ডার: আপনার পিরিয়ড "+n+" দিন পরে হওয়ার কথা। প্রয়োজনীয় জিনিস তৈরি রাখুন।":"রিমাইন্ডার: আপনার পিরিয়ড আজই হওয়ার কথা। প্রয়োজনীয় জিনিস তৈরি রাখুন।"}],
+[/^Daily log \(latest (\d+)\)$/,"প্রতিদিনের লগ (সর্বশেষ $1টি)"],[/^Generated on ([\s\S]*)$/,"তৈরির তারিখ: $1"],[/^([\d.]+) h$/,"$1 ঘণ্টা"],[/^([\d.]+) glasses$/,"$1 গ্লাস"],[/^(\d+) days?$/,"$1 দিন"],
+[/^Large variation[\s\S]*$/,"সাইকেলের দৈর্ঘ্যে অনেক তফাত বা স্বাভাবিক ২১–৩৫ দিনের বাইরে সাইকেল আছে। ডাক্তারকে জানান।"],[/^In the print window[\s\S]*$/,"প্রিন্ট উইন্ডোতে “Save as PDF” বেছে নিন।"],[/^Generated by Sakhi[\s\S]*$/,"তৈরি করেছে Sakhi · ডিজাইন বাই প্রীতম। শুধু তথ্যের জন্য, চিকিৎসা পরামর্শ নয়।"]];
+Object.assign(BN,{"Date of birth":"জন্মতারিখ","Enter your date of birth.":"আপনার জন্মতারিখ দিন।","Enter a valid date of birth.":"সঠিক জন্মতারিখ দিন।","Enter a valid, complete email address.":"পুরো ও সঠিক ইমেইল ঠিকানা দিন।",
+"Why we ask: your age lets Sakhi check whether your cycle length is normal for your age (teens and women over 45 often have longer or more varied cycles) and tune its tips. You can change it anytime in Profile. The app admin sees only your age, never your date of birth.":"কেন জিজ্ঞেস করছি: আপনার বয়স দেখে Sakhi বুঝতে পারে আপনার সাইকেল বয়স অনুযায়ী স্বাভাবিক কি না (কিশোরী ও ৪৫-এর বেশি বয়সে সাইকেল প্রায়ই লম্বা বা অনিয়মিত হয়) এবং টিপস ঠিক করে। যেকোনো সময় প্রোফাইলে বদলাতে পারবেন। অ্যাপ অ্যাডমিন শুধু আপনার বয়স দেখেন, জন্মতারিখ কখনো নয়।",
+"Add your date of birth so Sakhi can judge your cycle for your age.":"আপনার বয়স অনুযায়ী সাইকেল বিচার করতে জন্মতারিখ যোগ করুন।","Add now":"এখনই যোগ করুন","Password":"পাসওয়ার্ড",
+"Your data is tied to your account, protected by your password (stored only as a salted hash) and stored encrypted on the server. Only you can see it.":"আপনার ডেটা আপনার অ্যাকাউন্টের সাথে যুক্ত, পাসওয়ার্ড দিয়ে সুরক্ষিত (শুধু হ্যাশ করা অবস্থায় থাকে) এবং সার্ভারে এনক্রিপ্ট করা অবস্থায় থাকে। শুধু আপনিই দেখতে পারেন।",
+"Admin panel":"অ্যাডমিন প্যানেল","Refresh":"রিফ্রেশ","Refreshed":"রিফ্রেশ হয়েছে","Total registered":"মোট রেজিস্টার্ড","Active accounts":"চালু অ্যাকাউন্ট","Deleted accounts":"ডিলিট হওয়া অ্যাকাউন্ট","New today":"আজ নতুন","New in last 7 days":"গত ৭ দিনে নতুন","Active in last 7 days":"গত ৭ দিনে সক্রিয়","Average age":"গড় বয়স","Delete rate":"ডিলিটের হার",
+"Sign-ups, last 14 days":"সাইন-আপ, গত ১৪ দিন","Age groups (active accounts)":"বয়সের গ্রুপ (চালু অ্যাকাউন্ট)","Under 18":"১৮-র নিচে","All accounts":"সব অ্যাকাউন্ট","All":"সব","Active":"চালু","Deleted":"ডিলিট","Search by name…":"নাম দিয়ে খুঁজুন…","Name":"নাম","Age":"বয়স","Registered":"রেজিস্টার করেছেন","Last active":"শেষ সক্রিয়","Status":"অবস্থা","No accounts found":"কোনো অ্যাকাউন্ট পাওয়া যায়নি",
+"Remove history":"হিস্ট্রি মুছুন","Export list (CSV)":"লিস্ট এক্সপোর্ট (CSV)","Clear deleted history":"ডিলিট হিস্ট্রি মুছুন","History removed":"হিস্ট্রি মুছে ফেলা হয়েছে","History cleared":"হিস্ট্রি পরিষ্কার হয়েছে","No deleted history":"ডিলিট হিস্ট্রি নেই","Account not found.":"অ্যাকাউন্ট পাওয়া যায়নি।",
+"Delete this customer's account and all their data permanently? They can register again with the same email later.":"এই কাস্টমারের অ্যাকাউন্ট ও সব ডেটা চিরতরে ডিলিট করবেন? পরে একই ইমেইলে আবার অ্যাকাউন্ট খুলতে পারবেন।","Remove this line from the history?":"হিস্ট্রি থেকে এই লাইনটি মুছবেন?","Remove all deleted-account history?":"ডিলিট হওয়া সব অ্যাকাউন্টের হিস্ট্রি মুছবেন?",
+"Customers' emails, period logs and dates of birth are never shown here. All stored data is encrypted.":"কাস্টমারের ইমেইল, পিরিয়ড লগ ও জন্মতারিখ এখানে কখনো দেখানো হয় না। সব ডেটা এনক্রিপ্ট করা।","Admin login works only when the server (API_URL) is connected.":"অ্যাডমিন লগইন শুধু সার্ভার (API_URL) যুক্ত থাকলে কাজ করে।",
+"Print / Save as PDF":"প্রিন্ট / PDF সেভ","Close":"বন্ধ করুন","Period and Cycle Health Report":"পিরিয়ড ও সাইকেল স্বাস্থ্য রিপোর্ট","Doctor-ready summary of your cycles, symptoms and daily logs":"আপনার সাইকেল, লক্ষণ ও দৈনিক লগের ডাক্তার-উপযোগী সারসংক্ষেপ","Report ID":"রিপোর্ট আইডি","Average cycle (days)":"গড় সাইকেল (দিন)","Cycle length trend":"সাইকেলের দৈর্ঘ্যের ধারা","Most common symptoms":"সবচেয়ে বেশি লক্ষণ","No daily logs yet":"এখনো কোনো দৈনিক লগ নেই"});
+var PT2=[[/^Did you mean ([\s\S]*)\?$/,"আপনি কি $1 বোঝাতে চেয়েছেন?"],[/^(\d+) years$/,"$1 বছর"],[/^Age (\d+): a typical cycle for your age is (\d+)–(\d+) days\.([\s\S]*)$/,function(m,a,l,h,x){return"বয়স "+a+": আপনার বয়সে স্বাভাবিক সাইকেল "+l+"–"+h+" দিন।"+(/menopause/.test(x)?" মেনোপজের আগের বছরগুলোতে সাইকেল প্রায়ই কম নিয়মিত হয়।":/teen/.test(x)?" কিশোরী বয়সে সাইকেল প্রায়ই লম্বা ও অনিয়মিত হয়।":"")}],[/^Large variation or cycles outside the typical (\d+)–(\d+) day range\.[\s\S]*$/,"সাইকেলের দৈর্ঘ্যে অনেক তফাত বা স্বাভাবিক $1–$2 দিনের বাইরে সাইকেল আছে। ডাক্তারকে জানান।"],[/^Note: cycles appear irregular for your age group \(typical (\d+)–(\d+) days\)\.$/,"নোট: আপনার বয়সের তুলনায় সাইকেল অনিয়মিত মনে হচ্ছে (স্বাভাবিক $1–$2 দিন)।"],[/^✓ Cycles look fairly regular \(typical range for your age: (\d+)–(\d+) days\)\.$/,"✓ সাইকেল মোটামুটি নিয়মিত (আপনার বয়সে স্বাভাবিক: $1–$2 দিন)।"],[/^Green band: typical range for you \((\d+)–(\d+) days\)\. Orange bars are outside it\.$/,"সবুজ অংশ: আপনার স্বাভাবিক সীমা ($1–$2 দিন)। কমলা বার সীমার বাইরে।"],[/^([\s\S]*) · by (admin|user)$/,function(m,d,w){return d+" · "+(w=="admin"?"অ্যাডমিন":"ব্যবহারকারী")+" ডিলিট করেছেন"}]];
+PT2.forEach(function(x){PT.unshift(x)});
+Object.assign(BN,{"Saved on this phone":"এই ফোনে সেভ আছে"});
+Object.assign(BN,{"Welcome":"স্বাগতম","Connection problem":"সংযোগে সমস্যা","Could not reach the server. You are still signed in. Check your internet and try again.":"সার্ভারে সংযোগ হয়নি। আপনি এখনও সাইন ইন আছেন। ইন্টারনেট দেখে আবার চেষ্টা করুন।","Try again":"আবার চেষ্টা করুন","Choose your Google account to sign in. New here? Your account is created right after, no password needed.":"সাইন ইন করতে আপনার Google অ্যাকাউন্ট বেছে নিন। নতুন হলে এরপরই অ্যাকাউন্ট খোলা হবে, পাসওয়ার্ড লাগবে না।","Admin login":"অ্যাডমিন লগইন","Almost done":"প্রায় শেষ","Signed in with Google. Tell us your name and date of birth to create your account.":"Google দিয়ে সাইন ইন হয়েছে। অ্যাকাউন্ট খুলতে আপনার নাম ও জন্মতারিখ দিন।","Google account":"Google অ্যাকাউন্ট","Google account email":"Google অ্যাকাউন্টের ইমেইল","← Use a different Google account":"← অন্য Google অ্যাকাউন্ট ব্যবহার করুন","← Back":"← ফিরে যান","Setup needed: paste your Web app URL (API_URL) and Google Client ID in index.html.":"সেটআপ বাকি: index.html এ Web app URL (API_URL) ও Google Client ID বসান।","Your Google account email. It cannot be changed.":"আপনার Google অ্যাকাউন্টের ইমেইল। এটি বদলানো যায় না।","Your data is tied to your Google account and stored encrypted on the server. Only you can see it.":"আপনার ডেটা আপনার Google অ্যাকাউন্টের সাথে যুক্ত এবং সার্ভারে এনক্রিপ্ট করা অবস্থায় থাকে। শুধু আপনিই দেখতে পারেন।","This removes your account and all your data from the server for good.":"এতে আপনার অ্যাকাউন্ট ও সব ডেটা সার্ভার থেকে চিরতরে মুছে যাবে।","Enter your email.":"ইমেইল দিন।","Google sign-in failed. Please try again.":"Google সাইন ইন হয়নি। আবার চেষ্টা করুন।","Google sign-in expired. Please choose your account again.":"Google সাইন ইনের সময় শেষ। আবার অ্যাকাউন্ট বেছে নিন।","Google sign-in is not set up on the server yet.":"সার্ভারে Google সাইন ইন এখনো সেট করা হয়নি।","This Google account has no verified email.":"এই Google অ্যাকাউন্টে ভেরিফায়েড ইমেইল নেই।"});
+function dates(s){MN.forEach(function(m,i){s=s.replace(new RegExp("\\b"+m+"\\b","g"),MB[i])});
+ return s.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})\b/g,function(x,m,d){return MS[MN.map(function(z){return z.slice(0,3)}).indexOf(m)]+" "+d})}
+function T(s){s=String(s);if(lang!=="bn")return s;var m=s.match(/^(\s*[^A-Za-z0-9\s]*\s*)([\s\S]*?)(\s*)$/),k=m[2];if(!k)return s;
+ var o=BN.hasOwnProperty(k)?BN[k]:k;
+ if(o===k)for(var i=0;i<PT.length;i++)if(PT[i][0].test(k)){o=k.replace(PT[i][0],PT[i][1]);break}
+ return m[1]+dates(o)+m[3]}
+function tr(root){if(lang!=="bn"||!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,L=[];
+ while(n=w.nextNode()){var p=n.parentNode&&n.parentNode.nodeName;if(p==="SCRIPT"||p==="STYLE"||p==="TEXTAREA")continue;L.push(n)}
+ L.forEach(function(x){var v=T(x.nodeValue);if(v!==x.nodeValue)x.nodeValue=v})}
+function langBtns(){return["en","bn"].map(function(l){return'<button class="chip'+(lang==l?" on":"")+'" onclick="setLang(\''+l+'\')">'+(l=="en"?"English":"বাংলা")+'</button>'}).join("")}
+function setLang(v){lang=v;ls.set("pt_lang",v);if(data&&tok){data.lang=v;save()}render()}
+function applyLang(){if(data&&(data.lang==="bn"||data.lang==="en")&&data.lang!==lang){lang=data.lang;ls.set("pt_lang",lang)}}
+function toast(t){var e=$("#toast");e.textContent=T(t);e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},2800)}
+/* Paste your Apps Script Web app URL (ends with /exec) and your Google OAuth Client ID here. Same Client ID as in Code.gs. */
+var API_URL="https://script.google.com/macros/s/AKfycbwzSTkD_gvhVLjvIfeqytyUjWkqZGPP_WF29I4Ihe5bYqz6cE7pUneZzBJEf-5RTKJc/exec";
+var GOOGLE_CLIENT_ID="10759878663-9ufuks5chsaiojn2323k47832s8e3m02.apps.googleusercontent.com";
+var LIVE=true;
+function setupOk(){return API_URL.indexOf("PASTE_")!==0&&GOOGLE_CLIENT_ID.indexOf("PASTE_")!==0}
+function call(fn){var a=[].slice.call(arguments,1);
+ return fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:a})}).then(function(r){return r.json()})}
+var stab="profile",adm=null,aflt="all",aq="",today=ymd(new Date()),tok=ls.get("pt_tok",null),me=null,data=null,tab="home",cm=new Date(),mode="login",busy=false,authErr="",loading=!!tok;
+cm.setDate(1);
+function setSession(r){tok=r.token;ls.set("pt_tok",tok);me={name:r.name,email:r.email};return call("loadData",tok).then(function(x){if(x.admin||r.admin){me.admin=true;data=parse("");adm=null;render();return admLoad()}me.hasSq=!!x.hasSq;me.dob=x.dob||"";data=parse(x.data);applyLang();tab="home";stab="profile";render()})}
+function parse(s){var d=null;try{d=s?JSON.parse(s):null}catch(e){}d=d||{};return{pd:d.pd||[],logs:d.logs||{},pill:!!d.pill,lang:d.lang}}
+function clearSess(){tok=null;me=null;data=null;adm=null;stab="profile";mode="login";ls.del("pt_tok");render()}
+var loadFail=false;
+function init(){
+ if(!tok){loading=false;return render()}
+ render();loadMe()
+}
+/* Stay signed in: the saved login is removed ONLY when the server says it is expired. A bad network never signs you out. */
+function loadMe(){
+ call("loadData",tok).then(function(r){
+  loading=false;loadFail=false;
+  if(r.ok){if(r.token){tok=r.token;ls.set("pt_tok",tok)}me={name:r.name,email:r.email,dob:r.dob||"",admin:!!r.admin};data=parse(r.data);applyLang();if(me.admin)admLoad()}
+  else if(r.expired){tok=null;ls.del("pt_tok")}
+  else loadFail=true;
+  render()
+ }).catch(function(){loading=false;loadFail=true;render()})
+}
+function retryLoad(){loadFail=false;loading=true;render();loadMe()}
+window.addEventListener("online",function(){if(loadFail&&tok)retryLoad()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&loadFail&&tok)retryLoad()});
+var st=null;
+function setStat(t){var e=$("#stat");if(e)e.textContent=T(t)}
+function save(){setStat("Saving…");clearTimeout(st);st=setTimeout(function(){call("saveData",tok,JSON.stringify(data)).then(function(r){if(r.expired){toast("Session expired");clearSess()}else setStat(r.ok?(LIVE?"✓ Saved to server":"✓ Saved on this phone"):"⚠ "+r.msg)}).catch(function(){setStat("⚠ Could not save")})},500)}
+function an(){
+ var set=new Set(data.pd),days=data.pd.slice().sort(),starts=[],runs=[],run=0;
+ days.forEach(function(d){if(!set.has(add(d,-1))){starts.push(d);run=0}run++;if(!set.has(add(d,1)))runs.push(run)});
+ var cyc=[];for(var i=1;i<starts.length;i++)cyc.push(diff(starts[i],starts[i-1]));
+ var rc=cyc.slice(-6),avg=rc.length?Math.round(rc.reduce(function(a,b){return a+b},0)/rc.length):28;
+ var rr=runs.slice(-6),pl=rr.length?Math.round(rr.reduce(function(a,b){return a+b},0)/rr.length):5;
+ var last=starts.length?starts[starts.length-1]:null,pred={},fer={},ovu={},next=null,ov=null;
+ if(last){for(var k=1;k<=3;k++){var s=add(last,avg*k);if(k==1){next=s;ov=add(s,-14)}
+  for(var j=0;j<pl;j++)pred[add(s,j)]=1;var o=add(s,-14);ovu[o]=1;for(var f=-5;f<=1;f++)if(f!=0)fer[add(o,f)]=1}}
+ var ag=me&&me.dob?ageOf(me.dob):null,lo=21,hi=ag!=null&&ag<=19?45:35;
+  var irr=cyc.length>=2&&(Math.max.apply(0,cyc)-Math.min.apply(0,cyc)>(ag!=null&&ag<=19?14:7)||cyc.some(function(c){return c<lo||c>hi}));
+ var rg=rc.length>=2?Math.max.apply(0,rc)-Math.min.apply(0,rc):0,u=rc.length>=3?Math.min(7,Math.max(2,Math.ceil(rg/2))):4;
+ return{set:set,starts:starts,cyc:cyc,runs:runs,avg:avg,pl:pl,last:last,pred:pred,fer:fer,ovu:ovu,next:next,ov:ov,irr:irr,u:u,ag:ag,lo:lo,hi:hi}
+}
+function render(){var m=$(".main"),y=m?m.scrollTop:0;render0();document.documentElement.lang=lang;tr($("#app"));var n=$(".main");if(n&&y)n.scrollTop=y;gTry=0;gBtn()}
+function render0(){
+ var a=$("#app");
+ if(loading){a.innerHTML='<div class="auth"><div class="af"><div class="big">🌸 Loading…</div></div></div>';return}
+ if(tok&&!me&&loadFail){a.innerHTML='<div class="auth"><div class="af"><div class="card"><h2>Connection problem</h2><div class="mut" style="font-size:13px">Could not reach the server. You are still signed in. Check your internet and try again.</div><button class="p w" style="margin-top:14px" onclick="retryLoad()">Try again</button></div></div></div>';return}
+ if(!tok||!me||!data){a.innerHTML=authHTML();return}
+  if(me.admin){a.innerHTML=adminHTML();return}
+ var A=an(),pages={home:home,cal:calView,rep:rep,info:info,set:settings},T=[["home","🏠","Home"],["cal","📅","Calendar"],["rep","📊","Insights"],["info","💡","Learn"],["set","⚙️","Profile"]];
+ a.innerHTML='<div class="shell"><div class="hd"><h1>Hello, '+esc(me.name.split(" ")[0])+' 👋</h1><span id="stat">'+(LIVE?"☁ Server sync on":"Saved on this phone")+'</span></div><main class="main">'+pages[tab](A)+'<div class="disc">For information and tracking only. Not a substitute for medical advice. Predictions are estimates and must not be used as birth control.</div><div class="foot">🌸 Design by <b>Pritam</b></div></main><nav class="side"><div class="nv">'+T.map(function(t){return'<button class="'+(tab==t[0]?"on":"")+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("")+'</div></nav></div>';
+}
+function go(t){var was=tab;tab=t;render();var m=$(".main");if(m)m.scrollTop=0;if(t!=="home"&&was==="home")hPush("tab");else if(t==="home")hBack("tab")}
+/* ---------- phone back button + keyboard ---------- */
+var skipPop=0;
+function hPush(k){try{history.pushState({k:k},"")}catch(e){}}
+function hBack(k){try{if(history.state&&history.state.k===k){skipPop++;history.back()}}catch(e){}}
+window.addEventListener("popstate",function(){
+ if(skipPop>0){skipPop--;return}
+ var r=$("#rv");if(r){r.remove();return}
+ var o=$("#ov");if(o){o.remove();return}
+ if(me&&data&&!me.admin&&tab!=="home"){tab="home";render()}
+});
+document.addEventListener("focusin",function(e){if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))document.body.classList.add("kb")});
+document.addEventListener("focusout",function(){setTimeout(function(){var a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))document.body.classList.remove("kb")},100)});
+var SQ=["What is the name of your first pet?","In which town or village were you born?","What is your mother's first name?","What was the name of your first school?","What is your favourite food?","What is the name of your best childhood friend?"];
+var fgQ=null,fgEmail="";
+function nrm(a){return String(a||"").trim().toLowerCase().replace(/\s+/g," ")}
+function sqOpts(){return SQ.map(function(q,i){return'<option value="'+i+'">'+q+'</option>'}).join("")}
+function sqBan(){return''}
+var gCred="",gEmail="",gName="",gReady=false,gTry=0;
+function authHTML(){
+ var b;
+ if(mode=="setup"){
+  b='<h2>Almost done</h2><div class="mut" style="font-size:13px">Signed in with Google. Tell us your name and date of birth to create your account.</div><label>Google account</label><input type="text" value="'+esc(gEmail)+'" readonly><label>Full name</label><input id="an" autocomplete="name" maxlength="60" value="'+esc(gName)+'"><label>Date of birth</label><input id="ab" type="date" min="1920-01-01" max="'+today+'" autocomplete="bday" onkeydown="if(event.key==\'Enter\')finishSignup()"><div class="hint">'+WHYDOB+'</div><div class="err" id="aerr">'+esc(authErr)+'</div><button class="p w" id="sb" onclick="finishSignup()">Create my account</button><div style="text-align:center;margin-top:14px"><a href="#" class="lk" onclick="authBack();return false">← Use a different Google account</a></div>';
+ }else if(mode=="admin"){
+  b='<h2>Admin login</h2><label>Email</label><input id="ae" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username"><label>Password</label><input id="ap" type="password" autocomplete="current-password" onkeydown="if(event.key==\'Enter\')adminSub()"><div class="err" id="aerr">'+esc(authErr)+'</div><button class="p w" id="sb" onclick="adminSub()">Sign in</button><div style="text-align:center;margin-top:14px"><a href="#" class="lk" onclick="authBack();return false">← Back</a></div>';
+ }else{
+  b='<h2>Welcome</h2><div class="mut" style="font-size:13px">Choose your Google account to sign in. New here? Your account is created right after, no password needed.</div><div id="gbtn" style="display:flex;justify-content:center;margin:18px 0 6px;min-height:44px"></div>'+(setupOk()?'':'<div class="demo">Setup needed: paste your Web app URL (API_URL) and Google Client ID in index.html.</div>')+'<div class="err" id="aerr">'+esc(authErr)+'</div>';
+ }
+ return'<div class="auth"><div class="ah"><div style="font-size:46px">🌸</div><h1>Sakhi</h1><div>Your private period and cycle companion.</div><ul><li>🗓️ Smart cycle and ovulation predictions</li><li>📝 Daily symptoms, mood and health log</li><li>🔔 Period and pill reminders</li><li>📄 Doctor-ready PDF reports</li><li>☁️ Access your data from any device</li></ul></div><div class="af"><div class="chips">'+langBtns()+'</div><div class="card">'+b+'</div><div class="foot">🌸 Design by <b onclick="mode=\'admin\';authErr=\'\';render()" style="cursor:pointer">Pritam</b></div></div></div>';
+}
+function showErr(m,btn){authErr=m;busy=false;var x=$("#aerr");if(x)x.textContent=T(m);var b=$("#sb");if(b)b.textContent=T(btn)}
+/* Google sign-in: the button opens the device's account chooser. */
+function gBtn(){
+ var el=$("#gbtn");if(!el||!setupOk())return;
+ if(!(window.google&&google.accounts&&google.accounts.id)){if(gTry++<40)setTimeout(gBtn,250);return}
+ if(!gReady){google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:gCb,auto_select:false,cancel_on_tap_outside:true});gReady=true}
+ el.innerHTML="";
+ google.accounts.id.renderButton(el,{type:"standard",theme:"outline",size:"large",shape:"pill",text:"continue_with",logo_alignment:"left",locale:lang==="bn"?"bn":"en",width:Math.max(200,Math.min(320,el.clientWidth||300))})
+}
+function gCb(r){
+ if(busy||!r||!r.credential)return;busy=true;authErr="";
+ var g=$("#gbtn");if(g)g.style.opacity=".5";
+ call("googleLogin",r.credential).then(function(x){
+  busy=false;
+  if(!x.ok){authErr=x.msg;return render()}
+  if(x.needSignup){gCred=r.credential;gEmail=x.email;gName=x.name||"";mode="setup";authErr="";return render()}
+  authErr="";return setSession(x)
+ }).catch(function(){busy=false;authErr="Server error. Please try again.";render()})
+}
+function authBack(){mode="login";authErr="";gCred="";busy=false;render()}
+function finishSignup(){
+ if(busy)return;var n=$("#an").value.trim(),b=$("#ab").value;
+ function fail(m){showErr(m,"Create my account")}
+ if(!n)return fail("Please enter your name.");
+ var dm=dobMsg(b);if(dm)return fail(dm);
+ busy=true;$("#sb").textContent=T("Please wait…");
+ call("register",gCred,n,b).then(function(x){busy=false;if(!x.ok)return fail(x.msg);authErr="";gCred="";return setSession(x)}).catch(function(){fail("Server error. Please try again.")})
+}
+function adminSub(){
+ if(busy)return;var e=$("#ae").value.trim().toLowerCase(),p=$("#ap").value;
+ function fail(m){showErr(m,"Sign in")}
+ if(!e)return fail("Enter your email.");if(!p)return fail("Enter your password.");
+ busy=true;$("#sb").textContent=T("Please wait…");
+ call("adminLogin",e,p).then(function(x){busy=false;if(!x.ok)return fail(x.msg);authErr="";return setSession(x)}).catch(function(){fail("Server error. Please try again.")})
+}
+/* ---------- pregnancy chance ----------
+ Per-day chance of pregnancy from ONE act of unprotected sex, relative to ovulation day
+ (approx. values from Wilcox et al., NEJM 1995, healthy couples with timed ovulation).
+ Because ovulation is only predicted from your past cycles, the value is averaged over
+ an uncertainty window (+/- A.u days) that is wider when cycles are irregular or few are logged. */
+var cmode="cycle",LV=["Very low","Low","Medium","High"],WP={"-6":0,"-5":10,"-4":16,"-3":14,"-2":27,"-1":31,"0":33,"1":1};
+var CHNOTE="Chances are estimates for unprotected sex, based on your cycle history. No day is 100% safe: sperm can survive up to 5 days and ovulation can shift. This is not birth control. Condoms also protect against infections.";
+function oAt(A,s){
+ var st=A.starts;if(!st.length||s<st[0])return null;
+ var i=st.length-1;while(i>0&&st[i]>s)i--;
+ if(i<st.length-1)return add(st[i+1],-14);
+ var k=Math.floor(diff(s,st[i])/A.avg);
+ return add(st[i],A.avg*(k+1)-14)
+}
+function chance(A,s){
+ var o=oAt(A,s);if(!o)return null;
+ var d=diff(s,o),sum=0,n=0;
+ for(var off=-A.u;off<=A.u;off++){sum+=(WP[d-off]||0);n++}
+ var p=sum/n;return{p:p,l:p<1?0:p<5?1:p<12?2:3}
+}
+function fmtP(p){return p<1?"<1%":Math.round(p)+"%"}
+function chLeg(){return'<div class="leg">'+LV.map(function(n,i){return'<span><i style="background:var(--p'+i+')"></i>'+n+'</span>'}).join("")+'<span>🩸 Logged period</span></div>'}
+function setCm(m){cmode=m;render()}
+function chanceBox(s){var c=chance(an(),s);if(!c)return'';return'<div class="ban'+(c.l>=2?" w":" o")+'">🥚 Pregnancy chance (unprotected sex this day): <b>'+fmtP(c.p)+'</b> · '+LV[c.l]+'</div>'}
+function chanceCard(A){
+ var c=chance(A,today);
+ if(!c)return'<div class="card"><h2>Pregnancy chance</h2><div class="mut">Log your period to see pregnancy chances.</div></div>';
+ var cells="";
+ for(var i=0;i<14;i++){var s=add(today,i),x=chance(A,s);cells+='<div class="c'+(x?" p"+x.l:"")+(A.set.has(s)?" lp":"")+(i==0?" today":"")+'" onclick="openDay(\''+s+'\')">'+pd(s).getDate()+'</div>'}
+ return'<div class="card"><h2>Pregnancy chance today</h2><div class="row" style="align-items:center"><div class="big2" style="color:var(--pr);flex:none;min-width:0">'+fmtP(c.p)+'</div><div class="mut" style="flex:2">'+LV[c.l]+'<br>if unprotected sex today</div></div><h3>Next 14 days</h3><div class="cal">'+cells+'</div>'+chLeg()+'<div class="mut" style="margin-top:10px;font-size:12px">'+CHNOTE+'</div></div>'
+}
+function qSel(id){return'<div class="dd"><input type="hidden" id="'+id+'" value="0"><button type="button" class="ddb" onclick="ddT(\''+id+'\')"><span id="ddl_'+id+'">'+SQ[0]+'</span><i>▾</i></button><div class="ddl" id="ddm_'+id+'" hidden>'+SQ.map(function(q,i){return'<div class="ddo'+(i==0?" on":"")+'" onclick="ddP(\''+id+'\','+i+')">'+q+'</div>'}).join("")+'</div></div>'}
+function ddT(id){var m=$("#ddm_"+id);m.hidden=!m.hidden}
+function ddP(id,i){$("#"+id).value=i;$("#ddl_"+id).textContent=T(SQ[i]);var o=$("#ddm_"+id).children;for(var k=0;k<o.length;k++)o[k].classList.toggle("on",k==i);$("#ddm_"+id).hidden=true}
+document.addEventListener("click",function(e){document.querySelectorAll(".ddl").forEach(function(m){if(!m.parentNode.contains(e.target))m.hidden=true})});
+function home(A){
+ var cd=A.last?diff(today,A.last)+1:0,dn=A.next?diff(A.next,today):null,phase="",tip="";
+ if(A.set.has(today)){phase="Period";tip="Rest well, stay hydrated and eat iron-rich foods like spinach, lentils and eggs. A gentle walk or a warm compress can ease cramps."}
+ else if(A.fer[today]||A.ovu[today]){phase="Fertile window";tip="Energy is usually higher now. Keep meals balanced with fruit, vegetables and protein."}
+ else if(A.ov&&today<A.ov){phase="Follicular phase";tip="Energy builds up in this phase, a great time for exercise and new projects."}
+ else if(A.last){phase="Luteal phase";tip="PMS can appear now. Cut back on caffeine and salt, and prioritise sleep."}
+ var pct=A.last?Math.min(1,cd/A.avg):0,h='<div class="card hero"><svg class="ring" viewBox="0 0 130 130"><circle class="rb" cx="65" cy="65" r="54"/><circle class="rf" cx="65" cy="65" r="54" stroke-dasharray="'+(pct*339.3)+' 339.3" transform="rotate(-90 65 65)"/><text class="rn" x="65" y="68" text-anchor="middle">'+(cd||"–")+'</text><text class="rl" x="65" y="86" text-anchor="middle">CYCLE DAY</text></svg><div>';
+ if(A.last)h+='<div class="mut">'+(phase||"")+'</div><div class="big">'+(dn>0?"Next period in "+dn+" day"+(dn>1?"s":""):dn==0?"Period expected today":"Period "+(-dn)+" day"+(dn<-1?"s":"")+" late")+'</div><div class="mut">Expected '+fmtL(A.next)+'</div>';
+ else h+='<div class="big">Welcome 🌸</div><div class="mut">Log your first period to start getting predictions.</div>';
+ h+='<div class="row" style="margin-top:12px"><button onclick="quickStart()">🩸 Period started today</button><button class="o" onclick="openDay(\''+today+'\')">📝 Log today</button></div></div></div>';
+ if(A.next&&dn>=0&&dn<=3)h+='<div class="ban w">🔔 Reminder: your period is expected '+(dn?"in "+dn+" day"+(dn>1?"s":""):"today")+'. Get your essentials ready.</div>';
+ if(data.pill&&!(data.logs[today]&&data.logs[today].pill))h+='<div class="ban">💊 Reminder: have you taken today’s pill or medicine? <a href="#" onclick="pillDone();return false">Mark as taken</a></div>';
+ if(A.irr)h+='<div class="ban w">⚠️ Your cycles look irregular. If this continues, please consult a doctor.</div>';
+ h+=sqBan()+dobBan()+chanceCard(A);h+='<div class="g2">';
+ if(tip)h+='<div class="card"><h2>Today’s tip</h2><div class="mut" style="font-size:14px">'+tip+'</div></div>';
+ if(A.last)h+='<div class="card"><h2>Coming up</h2><div class="mut" style="font-size:14px;line-height:2">🩸 Next period: <b>'+fmt(A.next)+'</b><br>🥚 Ovulation: <b>'+fmt(A.ov)+'</b><br>💜 Fertile window: <b>'+fmt(add(A.ov,-5))+' – '+fmt(add(A.ov,1))+'</b></div></div>';
+ h+='</div><div class="stats"><div class="stat"><b>'+A.avg+'</b><span class="mut">Avg. cycle (days)</span></div><div class="stat"><b>'+A.pl+'</b><span class="mut">Avg. period (days)</span></div><div class="stat"><b>'+A.starts.length+'</b><span class="mut">Periods logged</span></div><div class="stat"><b>'+Object.keys(data.logs).length+'</b><span class="mut">Days logged</span></div></div>';
+ return h;
+}
+function quickStart(){data.pd=data.pd.filter(function(d){return d!=today});data.pd.push(today);save();render();toast("Period start logged")}
+function pillDone(){var l=data.logs[today]||(data.logs[today]={});l.pill=true;save();render()}
+function calView(A){
+ var y=cm.getFullYear(),m=cm.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+ var h='<div class="card"><div class="chips" style="margin-bottom:12px"><button class="chip'+(cmode=="cycle"?" on":"")+'" onclick="setCm(\'cycle\')">Cycle</button><button class="chip'+(cmode=="chance"?" on":"")+'" onclick="setCm(\'chance\')">Pregnancy chance</button></div><div class="top"><button onclick="mv(-1)">‹</button><h2 style="margin:0">'+MN[m]+" "+y+'</h2><button onclick="mv(1)">›</button></div><div class="cal">'+WD.map(function(w){return'<div class="h">'+w+'</div>'}).join("");
+ for(var i=0;i<first;i++)h+='<div class="c e"></div>';
+ for(var d=1;d<=n;d++){var s=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),c="c";
+  if(cmode=="chance"){var ch=chance(A,s);if(ch)c+=" p"+ch.l;if(A.set.has(s))c+=" lp"}else{if(A.set.has(s))c+=" per";else if(A.ovu[s])c+=" ovu";else if(A.pred[s])c+=" pred";else if(A.fer[s])c+=" fer"}
+  if(s==today)c+=" today";var l=data.logs[s];if(l&&(l.flow||l.mood||(l.sym&&l.sym.length)||l.note||l.sleep||l.water||l.weight))c+=" lg";
+  h+='<div class="'+c+'" onclick="openDay(\''+s+'\')">'+d+'</div>'}
+ h+='</div>'+(cmode=="chance"?chLeg():'<div class="leg"><span><i style="background:var(--per)"></i>Period</span><span><i style="background:var(--pred)"></i>Predicted period</span><span><i style="background:var(--fer)"></i>Fertile window</span><span><i style="background:var(--ovu)"></i>Ovulation</span></div>')+'</div>'+(cmode=="chance"?(A.last?'':'<div class="mut" style="text-align:center">Log your period to see pregnancy chances.</div>')+'<div class="ban w" style="font-size:13px">'+CHNOTE+'</div>':'')+'<div class="mut" style="text-align:center">Tap any date to log your period, flow, symptoms, mood, sleep, water, weight and notes.</div>';
+ return h;
+}
+function mv(n){cm.setMonth(cm.getMonth()+n);render()}
+var selSym=[],selMood="",selFlow="",selDate="";
+function openDay(s){
+ selDate=s;var l=data.logs[s]||{};selSym=(l.sym||[]).slice();selMood=l.mood||"";selFlow=l.flow||"";
+ var o=document.createElement("div");o.className="ov";o.id="ov";
+ o.onclick=function(e){if(e.target===o)closeDay()};
+ o.innerHTML='<div class="sheet"><div class="top"><h2 style="margin:0">'+fmtL(s)+'</h2><button onclick="closeDay()">✕</button></div>'+chanceBox(s)+
+ '<label class="ck"><input type="checkbox" id="lp"'+(data.pd.indexOf(s)>=0?" checked":"")+'>🩸 Period day</label>'+
+ '<h3>Flow</h3><div class="chips">'+FLOW.map(function(f){return'<button class="chip fl'+(selFlow==f?" on":"")+'" data-v="'+f+'" onclick="pick(this,\'flow\')">'+f+'</button>'}).join("")+'</div>'+
+ '<h3>Symptoms</h3><div class="chips">'+SYM.map(function(f){return'<button class="chip sy'+(selSym.indexOf(f)>=0?" on":"")+'" data-v="'+f+'" onclick="pick(this,\'sym\')">'+f+'</button>'}).join("")+'</div>'+
+ '<h3>Mood</h3><div class="chips">'+MOOD.map(function(f){return'<button class="chip mo'+(selMood==f?" on":"")+'" data-v="'+f+'" onclick="pick(this,\'mood\')">'+f+'</button>'}).join("")+'</div>'+
+ '<div class="row"><div><label>Sleep (hours)</label><input id="ls" type="number" min="0" max="24" step="0.5" value="'+esc(l.sleep)+'"></div><div><label>Water (glasses)</label><input id="lw" type="number" min="0" max="30" value="'+esc(l.water)+'"></div><div><label>Weight (kg)</label><input id="lk" type="number" min="0" step="0.1" value="'+esc(l.weight)+'"></div></div>'+
+ '<label class="ck" style="margin-top:14px"><input type="checkbox" id="lpl"'+(l.pill?" checked":"")+'>💊 Took pill / medicine</label>'+
+ '<label>Notes</label><textarea id="ln" rows="3" maxlength="500">'+esc(l.note)+'</textarea>'+
+ '<div class="row" style="margin-top:16px"><button class="p" onclick="saveDay()">Save</button></div></div>';
+ tr(o);document.body.appendChild(o);hPush("ov");
+}
+function pick(b,t){
+ var v=b.getAttribute("data-v");
+ if(t=="sym"){var i=selSym.indexOf(v);if(i>=0)selSym.splice(i,1);else selSym.push(v);b.classList.toggle("on")}
+ else{var cur=t=="flow"?selFlow:selMood,sel=t=="flow"?".fl":".mo";document.querySelectorAll(sel).forEach(function(x){x.classList.remove("on")});
+  if(cur==v)v="";else b.classList.add("on");if(t=="flow")selFlow=v;else selMood=v}
+}
+function closeDay(){var o=$("#ov");if(o){o.remove();hBack("ov")}}
+function saveDay(){
+ var s=selDate;data.pd=data.pd.filter(function(d){return d!=s});if($("#lp").checked)data.pd.push(s);
+ data.logs[s]={flow:selFlow,sym:selSym,mood:selMood,sleep:$("#ls").value,water:$("#lw").value,weight:$("#lk").value,pill:$("#lpl").checked,note:$("#ln").value.trim().slice(0,500)};
+ save();closeDay();render();toast("Saved")
+}
+function stats(){
+ var cnt={},ws=[],ss=[];
+ Object.keys(data.logs).forEach(function(k){var l=data.logs[k];(l.sym||[]).forEach(function(x){cnt[x]=(cnt[x]||0)+1});if(l.sleep)ss.push(Number(l.sleep));if(l.water)ws.push(Number(l.water))});
+ function av(a){return a.length?(a.reduce(function(x,y){return x+y},0)/a.length).toFixed(1):null}
+ return{top:Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,5).map(function(k){return[k,cnt[k]]}),sleep:av(ss),water:av(ws)}
+}
+function rep(A){
+ var S=stats(),h='<div class="card"><h2>Cycle insights</h2><div class="stats"><div class="stat"><b>'+A.avg+'</b><span class="mut">Avg. cycle (days)</span></div><div class="stat"><b>'+A.pl+'</b><span class="mut">Avg. period (days)</span></div><div class="stat"><b>'+A.starts.length+'</b><span class="mut">Periods logged</span></div><div class="stat"><b>'+(A.cyc.length?A.cyc[A.cyc.length-1]:"–")+'</b><span class="mut">Last cycle (days)</span></div></div>';
+ h+='<div style="margin-top:12px">'+ageBan(A)+(A.irr?'<div class="ban w">⚠️ Large variation or cycles outside the typical '+A.lo+'–'+A.hi+' day range. Please mention this to your doctor.</div>':(A.cyc.length>=2?'<div class="ban o">✅ Your cycles look fairly regular.</div>':'<div class="mut">Log at least 3 periods to detect irregular cycles.</div>'))+'</div>';
+ var c=A.cyc.slice(-12);
+ if(c.length){var mx=Math.max.apply(0,c.concat([35]));h+='<h3>Cycle length (days)</h3><div class="bars">'+c.map(function(v){return'<div class="bar'+(v<A.lo||v>A.hi?" o":"")+'" style="height:'+Math.round(v/mx*100)+'%">'+v+'</div>'}).join("")+'</div>'}
+ h+='</div><div class="g2"><div class="card"><h2>Health snapshot</h2><div class="mut" style="font-size:14px;line-height:2">😴 Avg. sleep: <b>'+(S.sleep?S.sleep+" h":"–")+'</b><br>💧 Avg. water: <b>'+(S.water?S.water+" glasses":"–")+'</b><br>🩺 Top symptoms: <b>'+(S.top.length?S.top.map(function(x){return esc(T(x[0]))+" ("+x[1]+")"}).join(", "):"–")+'</b></div></div><div class="card"><h2>PDF report</h2><div class="mut" style="font-size:14px;margin-bottom:12px">Create a clean report of your cycles, symptoms and logs to share with your doctor.</div><button class="p w" onclick="pdf()">📄 Download PDF report</button><div class="mut" style="margin-top:8px;font-size:12px">In the print window, choose “Save as PDF”.</div></div></div>';
+ return h;
+}
+function info(){
+ var q=[["What is a normal cycle length?","Typically 21 to 35 days, with bleeding lasting 2 to 7 days."],["When does ovulation happen?","Usually about 14 days before the next period starts, but it varies from person to person."],["When should I see a doctor?","If periods stop for 3 months or more, bleeding is very heavy, pain is severe, or cycles are very irregular."],["How can I ease period cramps?","Try a warm compress, light exercise, plenty of water and rest. See a doctor if pain is unbearable."],["Which days are safe to have sex without getting pregnant?","No day is completely safe. The chance is lowest in the second half of the cycle after ovulation and in the first days of a regular cycle, and highest in the 2 days before ovulation and on ovulation day. Cycles vary, so use a condom or other contraception if you want to avoid pregnancy."],["When is the chance of pregnancy highest?","In studies of healthy couples, the chance is about 10% five days before ovulation, rising to about 27 to 33% in the 2 days before ovulation and on ovulation day, and close to zero after ovulation."],["How accurate are predictions?","They are estimates based on your average past cycles. The more you log, the better they get."]];
+ return'<div class="g2"><div class="card"><h2>Cycle phases</h2><div class="mut" style="font-size:14px;line-height:1.9"><b>🩸 Menstrual:</b> the uterine lining sheds.<br><b>🌱 Follicular:</b> an egg matures and energy rises.<br><b>🥚 Ovulation:</b> the egg is released.<br><b>🌙 Luteal:</b> the body prepares for the next period; PMS may appear.</div></div><div class="card"><h2>Health and nutrition</h2><div class="mut" style="font-size:14px;line-height:1.9">• Iron: spinach, lentils, eggs, fish<br>• Magnesium: nuts, bananas<br>• 8 to 10 glasses of water a day<br>• Regular sleep and light exercise<br>• Limit caffeine and salt before your period</div></div></div><div class="card"><h2>Frequently asked questions</h2>'+q.map(function(x){return'<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'}).join("")+'</div>';
+}
+function clearLogs(){if(LIVE&&!confirm(T("Clear all your period dates and daily logs? This cannot be undone.")))return;data.pd=[];data.logs={};save();render();toast("Logs cleared")}
+function delAcc(){if(!confirm(T("Delete your account and all data permanently?")))return;call("deleteAccount",tok).then(function(r){if(r.expired){toast("Session expired");return clearSess()}if(!r.ok)return toast(r.msg);clearSess();toast("Account deleted")}).catch(function(){toast("Server error. Please try again.")})}
+function logout(){call("logout",tok);try{google.accounts.id.disableAutoSelect()}catch(e){}closeRv();clearSess()}
+/* ---------- strict email + date of birth + age ---------- */
+var TYPO={"gmial.com":"gmail.com","gmal.com":"gmail.com","gamil.com":"gmail.com","gmail.con":"gmail.com","gmail.co":"gmail.com","gmail.cm":"gmail.com","gmaill.com":"gmail.com","gnail.com":"gmail.com","gmeil.com":"gmail.com","yaho.com":"yahoo.com","yahooo.com":"yahoo.com","yahoo.con":"yahoo.com","hotmial.com":"hotmail.com","hotmal.com":"hotmail.com","hotmail.con":"hotmail.com","outlok.com":"outlook.com","outlook.con":"outlook.com"};
+function emailMsg(e){
+ var m=/^([a-z0-9][a-z0-9._%+-]*)@((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24})$/.exec(e),bad="Enter a valid, complete email address.";
+ if(!m||e.length>254)return bad;var l=m[1],d=m[2];
+ if(l.length>64||/\.\.|\.$/.test(l))return bad;
+ if(TYPO[d])return"Did you mean "+l+"@"+TYPO[d]+"?";
+ if(d==="gmail.com"||d==="googlemail.com"){var g=l.split("+")[0];if(!/^[a-z0-9.]{6,30}$/.test(g)||/^\.|\.$|\.\./.test(g))return bad}
+ return""}
+function ageOf(b){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(b||""));if(!m)return null;var n=new Date(),a=n.getFullYear()-(+m[1]);if(n.getMonth()+1<+m[2]||(n.getMonth()+1===+m[2]&&n.getDate()<+m[3]))a--;return a>=0?a:null}
+function dobMsg(b){b=String(b||"");if(!/^\d{4}-\d{2}-\d{2}$/.test(b))return"Enter your date of birth.";var p=b.split("-").map(Number),t=new Date(p[0],p[1]-1,p[2]);if(t.getFullYear()!==p[0]||t.getMonth()!==p[1]-1||t.getDate()!==p[2])return"Enter a valid date of birth.";var a=ageOf(b);return(a===null||a<8||a>100)?"Enter a valid date of birth.":""}
+var WHYDOB="Why we ask: your age lets Sakhi check whether your cycle length is normal for your age (teens and women over 45 often have longer or more varied cycles) and tune its tips. You can change it anytime in Profile. The app admin sees only your age, never your date of birth.";
+function dobBan(){return me&&!me.dob&&!me.admin?'<div class="ban w">🎂 Add your date of birth so Sakhi can judge your cycle for your age. <a href="#" onclick="stab=\'profile\';go(\'set\');return false">Add now</a></div>':''}
+function ageBan(A){if(A.ag==null)return'';return'<div class="ban" style="margin-bottom:8px">🎂 Age '+A.ag+': a typical cycle for your age is '+A.lo+'–'+A.hi+' days.'+(A.ag>=45?' Cycles often become less regular in the years before menopause.':A.ag<=19?' Cycles are often longer and less regular in the teen years.':'')+'</div>'}
+
+/* ---------- admin panel ---------- */
+function admLoad(){return call("adminList",tok).then(function(r){if(r.expired){toast("Session expired");return clearSess()}if(r.ok){adm=r.list;render()}else toast(r.msg)}).catch(function(){toast("Server error. Please try again.")})}
+function fmtDT(i){if(!i)return"–";var d=new Date(i);if(isNaN(d))return"–";return fmtL(ymd(d))+" · "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function aFlt(L){return L.filter(function(x){if(aflt=="act"&&x.x)return false;if(aflt=="del"&&!x.x)return false;return !aq||x.n.toLowerCase().indexOf(aq)>=0})}
+function admRows(){
+ var L=aFlt(adm);if(!L.length)return'<tr><td colspan="7" class="mut" style="text-align:center;padding:22px">No accounts found</td></tr>';
+ return L.map(function(x,i){return'<tr class="'+(x.x?"dl":"")+'"><td>'+(i+1)+'</td><td data-l="Name"><b>'+esc(x.n)+'</b></td><td data-l="Age">'+(x.age==null?"–":x.age)+'</td><td data-l="Registered">'+fmtDT(x.c)+'</td><td data-l="Last active">'+(x.x?"–":fmtDT(x.s))+'</td><td data-l="Status">'+(x.x?'<span class="pill d">Deleted</span><div class="mut" style="font-size:11px">'+fmtDT(x.x)+' · by '+(x.xb=="admin"?"admin":"user")+'</div>':'<span class="pill a">Active</span>')+'</td><td>'+(x.x?'<button class="sm dg" onclick="admHist(\''+x.i+'\')">Remove history</button>':'<button class="sm dg" onclick="admDel(\''+x.i+'\')">Delete account</button>')+'</td></tr>'}).join("")}
+function admSearch(v){aq=String(v).trim().toLowerCase();$("#arows").innerHTML=admRows();tr($("#arows"))}
+function setAf(f){aflt=f;render()}
+function admDel(i){if(!confirm(T("Delete this customer's account and all their data permanently? They can register again with the same email later.")))return;call("adminDeleteUser",tok,i).then(function(r){if(r.expired){toast("Session expired");return clearSess()}if(r.ok){adm=r.list;render();toast("Account deleted")}else toast(r.msg)})}
+function admHist(i){if(!confirm(T("Remove this line from the history?")))return;call("adminDeleteHistory",tok,i).then(function(r){if(r.expired){toast("Session expired");return clearSess()}if(r.ok){adm=r.list;render();toast("History removed")}})}
+function admClear(){if(!adm.some(function(x){return x.x}))return toast("No deleted history");if(!confirm(T("Remove all deleted-account history?")))return;call("adminClearHistory",tok).then(function(r){if(r.expired){toast("Session expired");return clearSess()}if(r.ok){adm=r.list;render();toast("History cleared")}})}
+function admCsv(){
+ var q=function(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'},rows=[["Name","Age","Registered","Last active","Status","Deleted on","Deleted by"]].concat(aFlt(adm).map(function(x){return[x.n,x.age==null?"":x.age,x.c,x.s,x.x?"Deleted":"Active",x.x,x.xb]}));
+ var b=new Blob(["\ufeff"+rows.map(function(r){return r.map(q).join(",")}).join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sakhi-users-"+today+".csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function adminHTML(){
+ if(!adm)return'<div class="auth"><div class="af"><div class="big">🛡️ Loading…</div></div></div>';
+ var now=Date.now(),D7=7*DAY,act=adm.filter(function(x){return !x.x}),del=adm.filter(function(x){return x.x}),
+ n7=adm.filter(function(x){return now-new Date(x.c)<D7}).length,n1=adm.filter(function(x){return ymd(new Date(x.c))==today}).length,
+ a7=act.filter(function(x){return x.s&&now-new Date(x.s)<D7}).length,ages=act.filter(function(x){return x.age!=null}).map(function(x){return x.age}),
+ avg=ages.length?(ages.reduce(function(a,b){return a+b},0)/ages.length).toFixed(1):"–",rate=adm.length?Math.round(del.length/adm.length*100):0;
+ var G=[["Under 18",function(a){return a<18}],["18–24",function(a){return a>=18&&a<25}],["25–34",function(a){return a>=25&&a<35}],["35–44",function(a){return a>=35&&a<45}],["45+",function(a){return a>=45}]].map(function(g){return[g[0],ages.filter(g[1]).length]}),gm=Math.max.apply(0,G.map(function(g){return g[1]}).concat([1]));
+ var days=[];for(var i=13;i>=0;i--){var dd=add(today,-i);days.push([dd,adm.filter(function(x){return ymd(new Date(x.c))==dd}).length])}var dmx=Math.max.apply(0,days.map(function(d){return d[1]}).concat([1]));
+ var kp=[[adm.length,"Total registered"],[act.length,"Active accounts"],[del.length,"Deleted accounts"],[n1,"New today"],[n7,"New in last 7 days"],[a7,"Active in last 7 days"],[avg,"Average age"],[rate+"%","Delete rate"]];
+ return'<div class="main" style="padding-bottom:40px"><div class="hd"><h1>🛡️ Admin panel</h1><div class="row" style="flex:none"><button onclick="admLoad().then(function(){toast(\'Refreshed\')})">↻ Refresh</button><button onclick="logout()">Sign out</button></div></div>'+
+ '<div class="kp">'+kp.map(function(k){return'<div><b>'+k[0]+'</b><small>'+k[1]+'</small></div>'}).join("")+'</div>'+
+ '<div class="g2"><div class="card"><h2>Sign-ups, last 14 days</h2><div class="mini">'+days.map(function(d){return'<div style="height:'+Math.round(d[1]/dmx*100)+'%">'+(d[1]?'<span>'+d[1]+'</span>':'')+'</div>'}).join("")+'</div><div class="mlab">'+days.map(function(d){return'<span>'+pd(d[0]).getDate()+'</span>'}).join("")+'</div></div>'+
+ '<div class="card"><h2>Age groups (active accounts)</h2>'+G.map(function(g){return'<div class="sb"><span>'+g[0]+'</span><em><i style="width:'+Math.round(g[1]/gm*100)+'%"></i></em><b>'+g[1]+'</b></div>'}).join("")+'</div></div>'+
+ '<div class="card"><h2>All accounts</h2><div class="sc"><button class="chip'+(aflt=="all"?" on":"")+'" onclick="setAf(\'all\')">All ('+adm.length+')</button><button class="chip'+(aflt=="act"?" on":"")+'" onclick="setAf(\'act\')">Active ('+act.length+')</button><button class="chip'+(aflt=="del"?" on":"")+'" onclick="setAf(\'del\')">Deleted ('+del.length+')</button></div>'+
+ '<input placeholder="Search by name…" value="'+esc(aq)+'" oninput="admSearch(this.value)" style="margin:12px 0"><div class="tw"><table class="at"><thead><tr><th>#</th><th>Name</th><th>Age</th><th>Registered</th><th>Last active</th><th>Status</th><th></th></tr></thead><tbody id="arows">'+admRows()+'</tbody></table></div>'+
+ '<div class="row" style="margin-top:14px"><button onclick="admCsv()">⬇ Export list (CSV)</button><button class="dg" onclick="admClear()">🗑️ Clear deleted history</button></div></div>'+
+ '<div class="hint" style="text-align:center">🔒 Customers\' emails, period logs and dates of birth are never shown here. All stored data is encrypted.</div></div>'}
+
+/* ---------- settings in categories ---------- */
+var CATS=[["profile","👤","Profile"],["pref","🎨","Preferences"],["priv","🔒","Privacy and data"]];
+function setStab(k){stab=k;render()}
+function settings(){
+ var b="";
+ if(stab=="profile")b='<div class="card"><h2>Profile</h2><label>Full name</label><input id="pn" autocomplete="name" maxlength="60" value="'+esc(me.name)+'"><label>Google account email</label><input id="pe" type="text" value="'+esc(me.email)+'" readonly><div class="hint">Your Google account email. It cannot be changed.</div><label>Date of birth</label><input id="pb" type="date" min="1920-01-01" max="'+today+'" autocomplete="bday" value="'+esc(me.dob||"")+'"><div class="hint">'+WHYDOB+'</div><div class="row" style="margin-top:14px"><button class="p" onclick="saveProfile()">Save changes</button><button onclick="logout()">Sign out</button></div></div>';
+ else if(stab=="pref")b='<div class="card"><h2>Preferences</h2><label class="ck"><input type="checkbox" '+(data.pill?"checked":"")+' onchange="data.pill=this.checked;save()">Daily pill / medicine reminder</label><label style="margin-top:14px">Language</label><div class="chips">'+langBtns()+'</div></div>';
+ else b='<div class="card"><h2>Privacy and data</h2><p class="mut">Your data is tied to your Google account and stored encrypted on the server. Only you can see it.</p><div class="row"><button class="dg" onclick="clearLogs()">Clear all logs</button></div><h3>Delete account</h3><div class="mut" style="font-size:13px">This removes your account and all your data from the server for good.</div><div style="margin-top:10px"><button class="dg" onclick="delAcc()">🗑️ Delete account permanently</button></div></div>';
+ return'<div class="catbar">'+CATS.map(function(c){return'<button class="chip'+(stab==c[0]?" on":"")+'" onclick="setStab(\''+c[0]+'\')">'+c[1]+' '+c[2]+'</button>'}).join("")+'</div>'+b}
+function saveProfile(){
+ var nm=$("#pn").value.trim(),bd=$("#pb").value;
+ if(!nm)return toast("Please enter your name.");
+ var dm=dobMsg(bd);if(dm)return toast(dm);
+ if(nm===me.name&&bd===(me.dob||""))return toast("Nothing to change");
+ call("updateProfile",tok,nm,bd).then(function(r){
+  if(r.expired){toast("Session expired");return clearSess()}
+  if(!r.ok)return toast(r.msg);
+  me.name=r.name;me.dob=r.dob||bd;
+  toast("Profile updated");render()
+ }).catch(function(){toast("Server error. Please try again.")})
+}
+
+/* ---------- PDF report (preview, then print / save as PDF) ---------- */
+function cycChart(A){
+ var c=A.cyc.slice(-12);if(!c.length)return'';
+ var W=680,H=150,pl=34,pb=24,pt=12,mx=Math.max.apply(0,c.concat([A.hi+4])),gap=(W-pl-8)/c.length,bw=Math.min(38,gap-10),y=function(v){return pt+(H-pt-pb)*(1-v/mx)},o='';
+ o+='<rect x="'+pl+'" y="'+y(A.hi)+'" width="'+(W-pl-6)+'" height="'+(y(A.lo)-y(A.hi))+'" fill="#e3f8ee"/><line x1="'+pl+'" x2="'+(W-6)+'" y1="'+y(A.hi)+'" y2="'+y(A.hi)+'" stroke="#8fd3b4" stroke-dasharray="3 3"/><line x1="'+pl+'" x2="'+(W-6)+'" y1="'+y(A.lo)+'" y2="'+y(A.lo)+'" stroke="#8fd3b4" stroke-dasharray="3 3"/>';
+ o+='<text x="2" y="'+(y(A.hi)+3)+'" font-size="9" fill="#2f7d5c">'+A.hi+'</text><text x="2" y="'+(y(A.lo)+3)+'" font-size="9" fill="#2f7d5c">'+A.lo+'</text>';
+ c.forEach(function(v,i){var x=pl+gap*i+(gap-bw)/2,h=H-pb-y(v),out=v<A.lo||v>A.hi,st=A.starts[A.starts.length-c.length-1+i+1]||"";
+  o+='<rect x="'+x+'" y="'+y(v)+'" width="'+bw+'" height="'+h+'" rx="5" fill="'+(out?"#f0a030":"#ec4f8a")+'"/><text x="'+(x+bw/2)+'" y="'+(y(v)-3)+'" font-size="10" font-weight="700" text-anchor="middle" fill="#5a2a48">'+v+'</text>';
+  if(st)o+='<text x="'+(x+bw/2)+'" y="'+(H-8)+'" font-size="8" text-anchor="middle" fill="#8a6b80">'+fmt(st)+'</text>'});
+ return'<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block">'+o+'</svg><div style="font-size:9.5px;color:#8a6b80">Green band: typical range for you ('+A.lo+'–'+A.hi+' days). Orange bars are outside it.</div>'}
+function pdf(){
+ var A=an(),S=stats(),id="SK-"+today.replace(/-/g,"")+"-"+rnd().slice(0,4).toUpperCase(),n=function(v){return v==null||v===""?"–":v};
+ var tiles=[[A.avg,"Average cycle (days)"],[A.pl,"Average period (days)"],[A.starts.length,"Periods logged"],[A.next?fmt(A.next):"–","Next period"],[S.sleep?S.sleep+" h":"–","Avg. sleep"],[S.water?S.water+" glasses":"–","Avg. water"]];
+ var h='<div class="paper"><div class="rfr"><i>✿</i><i>✿</i><i>✿</i><i>✿</i></div><table class="pg"><thead><tr><td><div class="sp"></div></td></tr></thead><tfoot><tr><td><div class="sp"></div></td></tr></tfoot><tbody><tr><td><div class="pad">'+
+ '<div class="ph"><div><h1>🌸 Sakhi</h1><div style="font-size:14px;font-weight:600">Period and Cycle Health Report</div><small>Doctor-ready summary of your cycles, symptoms and daily logs</small></div><div class="ro">Report ID<br><b style="font-size:12px">'+id+'</b><br>Generated on '+fmtL(today)+'</div></div>'+
+ '<div class="pc"><div><b>Name</b><span>'+esc(me.name)+'</span></div><div><b>Age</b><span>'+(A.ag!=null?A.ag+" years":"–")+'</span></div><div><b>Email</b><span style="font-size:11px;word-break:break-all">'+esc(me.email)+'</span></div></div>'+
+ '<h2>Summary</h2><div class="pt">'+tiles.map(function(t){return'<div><b>'+t[0]+'</b><small>'+t[1]+'</small></div>'}).join("")+'</div>';
+ h+=A.irr?'<div class="pn w"><b>Note:</b> cycles appear irregular for your age group (typical '+A.lo+'–'+A.hi+' days).</div>':(A.cyc.length>=2?'<div class="pn o">✓ Cycles look fairly regular (typical range for your age: '+A.lo+'–'+A.hi+' days).</div>':'<div class="pn i">Log at least 3 periods to detect irregular cycles.</div>');
+ if(A.cyc.length)h+='<h2>Cycle length trend</h2>'+cycChart(A);
+ if(S.top.length){var mxs=S.top[0][1];h+='<h2>Most common symptoms</h2>'+S.top.map(function(x){return'<div class="sb"><span>'+esc(T(x[0]))+'</span><em><i style="width:'+Math.round(x[1]/mxs*100)+'%"></i></em><b>'+x[1]+'</b></div>'}).join("")}
+ h+='<h2>Period history</h2><table class="t"><tr><th>Start date</th><th>Period length</th><th>Cycle length</th></tr>'+(A.starts.length?A.starts.slice().reverse().map(function(s,i){var ix=A.starts.length-1-i;return'<tr><td>'+fmtL(s)+'</td><td>'+A.runs[ix]+' days</td><td>'+(A.cyc[ix]!=null?A.cyc[ix]+" days":"–")+'</td></tr>'}).join(""):'<tr><td colspan="3">No periods logged</td></tr>')+'</table>';
+ var ks=Object.keys(data.logs).filter(function(k){var l=data.logs[k];return l.flow||l.mood||(l.sym&&l.sym.length)||l.note||l.sleep||l.water||l.weight}).sort().reverse().slice(0,40);
+ h+='<h2>Daily log (latest '+ks.length+')</h2><table class="t"><tr><th>Date</th><th>Flow</th><th>Symptoms</th><th>Mood</th><th>Sleep</th><th>Water</th><th>Weight</th><th>Notes</th></tr>'+(ks.length?ks.map(function(k){var l=data.logs[k];return'<tr><td>'+fmt(k)+'</td><td>'+esc(T(l.flow||""))+'</td><td>'+esc((l.sym||[]).map(T).join(", "))+'</td><td>'+esc(T((l.mood||"").replace(/^\S+\s/,"")))+'</td><td>'+esc(l.sleep||"")+'</td><td>'+esc(l.water||"")+'</td><td>'+esc(l.weight||"")+'</td><td>'+esc(l.note||"")+'</td></tr>'}).join(""):'<tr><td colspan="8">No daily logs yet</td></tr>')+'</table>'+
+ '<div class="pf">Generated by Sakhi · Design by Pritam. For information only, not medical advice. Predictions are estimates and must not be used as birth control.</div></div></td></tr></tbody></table></div>';
+ var o=document.createElement("div");o.className="rv";o.id="rv";
+ o.innerHTML='<div class="tb"><button class="p" onclick="window.print()">🖨️ Print / Save as PDF</button><button onclick="closeRv()">✕ Close</button></div>'+h;
+ tr(o);document.body.appendChild(o);hPush("rv");var pp=o.querySelector(".paper"),z=Math.min(1,(window.innerWidth-12)/794);if(z<1)pp.style.zoom=z;o.scrollTop=0
+}
+function closeRv(){var o=$("#rv");if(o){o.remove();hBack("rv")}}
+init();
+</script>
+</body>
+</html>
