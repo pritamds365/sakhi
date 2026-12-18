@@ -16,11 +16,11 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 #app{position:fixed;inset:0;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
 h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 10px}h3{font-size:14px;margin:16px 0 8px}
 .mut{color:var(--mut);font-size:13px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:18px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
 .shell{display:flex;flex-direction:column;height:100%}
-.main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:6px 16px 22px}
+.main{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:4px 14px 8px}
 #app>.main{height:100%;padding-top:14px}
-.main>*+*{margin-top:14px}
+.main>*+*{margin-top:10px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .shell>.hd{flex:none;flex-wrap:nowrap;padding:14px 16px 8px}
 .hd h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -29,7 +29,7 @@ h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 10px}h3{font-size:14px;m
 .kb .side{display:none}
 .nv{display:flex;gap:4px}
 .nv button{flex:1;border:0;background:none;color:var(--mut);padding:6px 2px 5px;font-size:11px;line-height:1.3;border-radius:16px;min-width:0}
-.nv button span{display:block;font-size:22px;line-height:1.2}
+.nv button span{display:block;font-size:20px;line-height:1.2}
 .nv button.on{color:var(--pr);font-weight:600;background:var(--sof)}
 button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:10px 16px;transition:.15s}
 button:active{transform:scale(.96);opacity:.88}
@@ -48,7 +48,7 @@ label.ck input{width:18px;height:18px;accent-color:var(--pr);padding:0}
 .hero button{width:100%;background:rgba(255,255,255,.95);color:#c2336f;border:0;font-weight:600}
 .hero button.o{background:rgba(255,255,255,.2);color:#fff}
 .big{font-size:20px;font-weight:700;line-height:1.25}
-.ring{width:112px;height:112px;flex:none}
+.ring{width:84px;height:84px;flex:none}
 .rb{fill:none;stroke:rgba(255,255,255,.3);stroke-width:11}
 .rf{fill:none;stroke:#fff;stroke-width:11;stroke-linecap:round}
 .rn{fill:#fff;font-size:34px;font-weight:700}.rl{fill:#fff;font-size:10px;opacity:.9}
@@ -80,7 +80,7 @@ label.ck input{width:18px;height:18px;accent-color:var(--pr);padding:0}
 .bar.o{background:#f0a030}
 details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer;font-weight:600;font-size:14px}details p{margin:8px 0 0;color:var(--mut)}
 textarea.ex{height:110px;font-size:11px;font-family:monospace}
-.disc,.foot{text-align:center;font-size:12px;color:var(--mut)}
+.disc,.foot{text-align:center;font-size:10px;line-height:1.35;color:var(--mut)}
 .foot b{color:var(--pr)}
 #toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg1);padding:10px 18px;border-radius:99px;font-size:13px;z-index:30;display:none;max-width:90%}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -90,6 +90,8 @@ textarea.ex{height:110px;font-size:11px;font-family:monospace}
 .ah h1{color:#fff;font-size:30px}.ah li{margin:6px 0;list-style:none}.ah ul{padding:0;margin:14px 0 0}
 .af{flex:1 0 auto;padding:24px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px}
 .af .card{width:100%;max-width:400px}
+@media (min-width:900px){.auth{flex-direction:row}.ah{width:42%;flex:none;justify-content:center}.af{flex:1}}
+@media (max-height:900px){.ah{padding:8px 18px;gap:2px}.ah ul{margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 12px}.ah li{margin:0;font-size:11px;line-height:1.35}.ah h1{font-size:22px}.af .card input{padding:7px 12px}.af .card label{margin:4px 0 2px}.af .card .err{min-height:14px;margin:4px 0 0}.ah>div:first-child{font-size:24px!important}.af{padding:6px 14px;gap:8px}.af .card{padding:12px 14px}.af .card h2{margin-bottom:6px}}
 .tabs{display:flex;gap:6px;background:var(--sof);padding:4px;border-radius:14px;margin-bottom:6px}
 .tabs button{flex:1;border:0;background:none}.tabs button.on{background:var(--grad);color:#fff}
 .demo{font-size:12px;background:var(--warn);color:var(--warnt);padding:8px 12px;border-radius:12px;max-width:400px}
@@ -145,7 +147,7 @@ textarea.ex{height:110px;font-size:11px;font-family:monospace}
 .sc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.sc button{white-space:nowrap}
 .mini{display:flex;align-items:flex-end;gap:5px;height:90px;margin-top:8px}.mini div{flex:1;background:var(--grad);border-radius:5px 5px 0 0;min-height:3px;position:relative}.mini div span{position:absolute;top:-15px;left:0;right:0;text-align:center;font-size:10px;color:var(--mut)}
 .mlab{display:flex;gap:5px;font-size:9px;color:var(--mut)}.mlab span{flex:1;text-align:center}
-.hint{font-size:12px;color:var(--mut);margin-top:6px}
+.hint{font-size:11px;line-height:1.4;color:var(--mut);margin-top:4px}
 .catbar{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.catbar .chip{white-space:nowrap;flex:none;padding:8px 14px}
 :root{--p0:#d9f5e6;--p1:#fff0b8;--p2:#ffc896;--p3:#f0457f}
 .c.p0{background:var(--p0)}.c.p1{background:var(--p1)}.c.p2{background:var(--p2)}.c.p3{background:var(--p3);color:#fff}
@@ -163,6 +165,14 @@ textarea.ex{height:110px;font-size:11px;font-family:monospace}
 .card:has(.ddl:not([hidden])){position:relative;z-index:5}
 .c{max-width:64px}
 @media (max-width:339px){.hero{flex-direction:column;text-align:center}.hero .row{justify-content:center}}
+.pn-body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.pn-body>*{margin:0}
+.seg{display:flex;gap:6px;background:var(--sof);padding:4px;border-radius:14px;flex:none}
+.seg button{flex:1;border:0;background:none;padding:7px 4px;font-size:13px;min-width:0}
+.seg button.on{background:var(--grad);color:#fff;font-weight:600}
+.c{max-height:34px}
+label{margin:8px 0 3px}
+input,textarea,select{padding:9px 14px}
 </style>
 </head>
 <body>
@@ -266,7 +276,7 @@ function call(fn){var a=[].slice.call(arguments,1);
  return fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:a})}).then(function(r){return r.json()})}
 var stab="profile",adm=null,aflt="all",aq="",today=ymd(new Date()),tok=ls.get("pt_tok",null),me=null,data=null,tab="home",cm=new Date(),mode="login",busy=false,authErr="",loading=!!tok;
 cm.setDate(1);
-function setSession(r){tok=r.token;ls.set("pt_tok",tok);me={name:r.name,phone:r.phone};return call("loadData",tok).then(function(x){if(x.admin||r.admin){me.admin=true;data=parse("");adm=null;render();return admLoad()}me.hasSq=!!x.hasSq;me.dob=x.dob||"";data=parse(x.data);applyLang();tab="home";stab="profile";render()})}
+function setSession(r){tok=r.token;ls.set("pt_tok",tok);me={name:r.name,email:r.email};return call("loadData",tok).then(function(x){if(x.admin||r.admin){me.admin=true;data=parse("");adm=null;render();return admLoad()}me.hasSq=!!x.hasSq;me.dob=x.dob||"";data=parse(x.data);applyLang();tab="home";stab="profile";render()})}
 function parse(s){var d=null;try{d=s?JSON.parse(s):null}catch(e){}d=d||{};return{pd:d.pd||[],logs:d.logs||{},pill:!!d.pill,lang:d.lang}}
 function clearSess(){tok=null;me=null;data=null;adm=null;stab="profile";mode="login";ls.del("pt_tok");render()}
 var loadFail=false;
@@ -278,7 +288,7 @@ function init(){
 function loadMe(){
  call("loadData",tok).then(function(r){
   loading=false;loadFail=false;
-  if(r.ok){if(r.token){tok=r.token;ls.set("pt_tok",tok)}me={name:r.name,phone:r.phone||"",dob:r.dob||"",admin:!!r.admin};data=parse(r.data);applyLang();if(me.admin)admLoad()}
+  if(r.ok){if(r.token){tok=r.token;ls.set("pt_tok",tok)}me={name:r.name,email:r.email||"",dob:r.dob||"",admin:!!r.admin};data=parse(r.data);applyLang();if(me.admin)admLoad()}
   else if(r.expired){tok=null;ls.del("pt_tok")}
   else loadFail=true;
   render()
@@ -311,8 +321,8 @@ function render0(){
  if(tok&&!me&&loadFail){a.innerHTML='<div class="auth"><div class="af"><div class="card"><h2>Connection problem</h2><div class="mut" style="font-size:13px">Could not reach the server. You are still signed in. Check your internet and try again.</div><button class="p w" style="margin-top:14px" onclick="retryLoad()">Try again</button></div></div></div>';return}
  if(!tok||!me||!data){a.innerHTML=authHTML();return}
   if(me.admin){a.innerHTML=adminHTML();return}
- var A=an(),pages={home:home,cal:calView,rep:rep,info:info,set:settings},T=[["home","🏠","Home"],["cal","📅","Calendar"],["rep","📊","Insights"],["info","💡","Learn"],["set","⚙️","Profile"]];
- a.innerHTML='<div class="shell"><div class="hd"><h1>Hello, '+esc(me.name.split(" ")[0])+' 👋</h1><span id="stat">'+(LIVE?"☁ Server sync on":"Saved on this phone")+'</span></div><main class="main">'+pages[tab](A)+'<div class="disc">For information and tracking only. Not a substitute for medical advice. Predictions are estimates and must not be used as birth control.</div><div class="foot">🌸 Design by <b>Pritam</b></div></main><nav class="side"><div class="nv">'+T.map(function(t){return'<button class="'+(tab==t[0]?"on":"")+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("")+'</div></nav></div>';
+ var A=an(),pages={home:home,cal:calView,rep:repP,info:infoP,set:settings},T=[["home","🏠","Home"],["cal","📅","Calendar"],["rep","📊","Insights"],["info","💡","Learn"],["set","⚙️","Profile"]];
+ a.innerHTML='<div class="shell"><div class="hd"><h1>Hello, '+esc(me.name.split(" ")[0])+' 👋</h1><span id="stat">'+(LIVE?"☁ Server sync on":"Saved on this phone")+'</span></div><main class="main">'+pages[tab](A)+'</main><nav class="side"><div class="disc">For information and tracking only. Not a substitute for medical advice. Predictions are estimates and must not be used as birth control. 🌸 Design by Pritam</div><div class="nv">'+T.map(function(t){return'<button class="'+(tab==t[0]?"on":"")+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("")+'</div></nav></div>';
 }
 function go(t){var was=tab;tab=t;render();var m=$(".main");if(m)m.scrollTop=0;if(t!=="home"&&was==="home")hPush("tab");else if(t==="home")hBack("tab")}
 /* ---------- phone back button + keyboard ---------- */
@@ -332,52 +342,108 @@ var fgQ=null,fgEmail="";
 function nrm(a){return String(a||"").trim().toLowerCase().replace(/\s+/g," ")}
 function sqOpts(){return SQ.map(function(q,i){return'<option value="'+i+'">'+q+'</option>'}).join("")}
 function sqBan(){return''}
-var gTry=0;
+var aStep="",aName="",aDob="",aEmail="",aTicket="",aPurpose="",cdEnd=0,cdTimer=null;
 function showErr(m,btn){authErr=m;busy=false;var x=$("#aerr");if(x)x.textContent=T(m);var b=$("#sb");if(b)b.textContent=T(btn)}
-function setMode(m){mode=m;authErr="";busy=false;render()}
-function authBack(){setMode("login")}
-/* Mobile number: digits only. Spaces, dashes and brackets are ignored. 10 to 15 digits. */
-function phoneNorm(v){var s=String(v||"").replace(/[\s\-()]/g,"");if(s.charAt(0)=="+")s=s.slice(1);return/^\d{10,15}$/.test(s)?s:""}
-function phoneMsg(v){return String(v||"").trim()?"Enter a valid mobile number (digits only, 10 to 15 digits).":"Enter your mobile number."}
-/* Password: numbers only, minimum 6 digits. */
-function pwMsg(p){if(!p)return"Enter your password.";if(!/^\d+$/.test(p))return"Password can contain numbers only.";if(p.length<6)return"Password must be at least 6 digits.";return""}
+function setMode(m){mode=m;aStep=m=="signup"?"name":m=="forgot"?"email":"";aTicket="";authErr="";busy=false;clearCd();render()}
+function goAuth(st){aStep=st;authErr="";busy=false;render()}
+function emailOk(e){return e.length<=254&&/^[a-z0-9][a-z0-9._%+-]*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}$/.test(e)}
+function emailCheck(e){return e?(emailOk(e)?"":"Enter a valid email address."):"Enter your email address."}
+function pwMsg(p){if(!p)return"Enter your password.";if(p.length<6)return"Password must be at least 6 characters.";return""}
 function digitsOnly(el){el.value=el.value.replace(/\D/g,"")}
+function lnk(t,fn){return'<a href="#" class="lk" onclick="'+fn+';return false">'+t+'</a>'}
+function errB(label,fn){return'<div class="err" id="aerr">'+esc(authErr)+'</div><button class="p w" id="sb" onclick="'+fn+'">'+label+'</button>'}
+function navBack(fn,t){return'<div style="text-align:center;margin-top:14px">'+lnk(t||"← Back",fn)+'</div>'}
+/* Resend countdown: 2 minutes, the same as the code's validity */
+function clearCd(){cdEnd=0;if(cdTimer){clearInterval(cdTimer);cdTimer=null}}
+function startCd(sec){cdEnd=Date.now()+sec*1000;if(!cdTimer)cdTimer=setInterval(tickCd,1000)}
+function cdLeft(){return Math.max(0,Math.ceil((cdEnd-Date.now())/1000))}
+function cdLabel(){var l=cdLeft();return l>0?"Resend code in "+Math.floor(l/60)+":"+String(l%60).padStart(2,"0"):"Resend code"}
+function tickCd(){var el=$("#rs");if(el)el.textContent=cdLabel();if(!cdLeft()&&cdTimer){clearInterval(cdTimer);cdTimer=null}}
+function resendLink(){return lnk('<span id="rs">'+cdLabel()+'</span>',"resendOtp()")}
+function otpBox(){return'<div class="mut" style="font-size:13px">We sent a 6-digit code to '+esc(aEmail)+'. It is valid for 2 minutes.</div><label>Verification code</label><input id="so" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" oninput="digitsOnly(this)" onkeydown="if(event.key==\'Enter\')otpSub()">'}
+
 function authHTML(){
- var b;
+ var b="";
  if(mode=="signup"){
-  b='<h2>Create account</h2><div class="mut" style="font-size:13px">Enter your details and choose a password. No Google or email account needed.</div>'+
-   '<label>Full name</label><input id="an" autocomplete="name" maxlength="60" onkeydown="if(event.key==\'Enter\')signupSub()">'+
-   '<label>Mobile number</label><input id="sm" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" oninput="digitsOnly(this)" onkeydown="if(event.key==\'Enter\')signupSub()">'+
-   '<label>Date of birth</label><input id="sd" type="date" min="1920-01-01" max="'+today+'" autocomplete="bday">'+
-   '<label>Password (numbers only, min. 6 digits)</label><input id="sp" type="password" inputmode="numeric" autocomplete="new-password" maxlength="32" oninput="digitsOnly(this)" onkeydown="if(event.key==\'Enter\')signupSub()">'+
-   '<label>Confirm password</label><input id="sc" type="password" inputmode="numeric" autocomplete="new-password" maxlength="32" oninput="digitsOnly(this)" onkeydown="if(event.key==\'Enter\')signupSub()">'+
-   '<div class="err" id="aerr">'+esc(authErr)+'</div><button class="p w" id="sb" onclick="signupSub()">Create my account</button><div style="text-align:center;margin-top:14px"><a href="#" class="lk" onclick="setMode(\'login\');return false">Already have an account? Sign in</a></div>';
+  if(aStep=="name") b='<h2>Create account</h2><label>Full name</label><input id="an" autocomplete="name" maxlength="60" value="'+esc(aName)+'" onkeydown="if(event.key==\'Enter\')nameSub()">'+errB("Next","nameSub()")+navBack("setMode('login')","← Back to sign in");
+  else if(aStep=="dob") b='<h2>Create account</h2><label>Date of birth</label><input id="sd" type="date" min="1920-01-01" max="'+today+'" autocomplete="bday" value="'+esc(aDob)+'">'+errB("Next","dobSub()")+navBack("goAuth('name')");
+  else if(aStep=="email") b='<h2>Create account</h2><label>Email</label><input id="se" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="email" maxlength="254" value="'+esc(aEmail)+'" onkeydown="if(event.key==\'Enter\')emailSub()">'+errB("Send code","emailSub()")+navBack("goAuth('dob')");
+  else if(aStep=="otp") b='<h2>Verify your email</h2>'+otpBox()+errB("Verify","otpSub()")+'<div style="text-align:center;margin-top:14px">'+resendLink()+'</div>'+navBack("goAuth('email')");
+  else b='<h2>Create password</h2><label>Password</label><input id="sp" type="password" autocomplete="new-password" maxlength="128" onkeydown="if(event.key==\'Enter\')pwSub()"><label>Confirm password</label><input id="sc" type="password" autocomplete="new-password" maxlength="128" onkeydown="if(event.key==\'Enter\')pwSub()">'+errB("Create my account","pwSub()")+navBack("goAuth('otp')");
+ }else if(mode=="forgot"){
+  if(aStep=="email") b='<h2>Forgot password</h2><label>Email</label><input id="se" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="email" maxlength="254" value="'+esc(aEmail)+'" onkeydown="if(event.key==\'Enter\')emailSub()">'+errB("Send code","emailSub()")+navBack("setMode('login')","← Back to sign in");
+  else if(aStep=="otp") b='<h2>Verify your email</h2>'+otpBox()+errB("Verify","otpSub()")+'<div style="text-align:center;margin-top:14px">'+resendLink()+'</div>'+navBack("goAuth('email')");
+  else b='<h2>New password</h2><label>New password</label><input id="sp" type="password" autocomplete="new-password" maxlength="128" onkeydown="if(event.key==\'Enter\')pwSub()"><label>Confirm new password</label><input id="sc" type="password" autocomplete="new-password" maxlength="128" onkeydown="if(event.key==\'Enter\')pwSub()">'+errB("Reset password","pwSub()")+navBack("goAuth('otp')");
+ }else if(mode=="change"){
+  b='<h2>Change password</h2><label>Email</label><input id="ce" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="email" maxlength="254"><label>Current password</label><input id="co" type="password" autocomplete="current-password" maxlength="128"><label>New password</label><input id="cn" type="password" autocomplete="new-password" maxlength="128"><label>Confirm new password</label><input id="cc" type="password" autocomplete="new-password" maxlength="128" onkeydown="if(event.key==\'Enter\')changeSub()">'+errB("Change password","changeSub()")+navBack("setMode('login')","← Back to sign in");
  }else{
-  b='<h2>Sign in</h2><div class="mut" style="font-size:13px">Sign in with your mobile number and password.</div>'+
-   '<label>Mobile number</label><input id="lm" type="tel" inputmode="numeric" autocomplete="username" maxlength="20" onkeydown="if(event.key==\'Enter\')loginSub()">'+
-   '<label>Password</label><input id="lp" type="password" inputmode="numeric" autocomplete="current-password" maxlength="32" oninput="digitsOnly(this)" onkeydown="if(event.key==\'Enter\')loginSub()">'+
-   '<div class="err" id="aerr">'+esc(authErr)+'</div><button class="p w" id="sb" onclick="loginSub()">Sign in</button><div style="text-align:center;margin-top:14px"><a href="#" class="lk" onclick="setMode(\'signup\');return false">New here? Create account</a></div>';
+  b='<h2>Sign in</h2><label>Email</label><input id="lm" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="254" onkeydown="if(event.key==\'Enter\')loginSub()"><label>Password</label><input id="lp" type="password" autocomplete="current-password" maxlength="128" onkeydown="if(event.key==\'Enter\')loginSub()">'+errB("Sign in","loginSub()")+'<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px">'+lnk("Forgot password?","setMode('forgot')")+lnk("Change password","setMode('change')")+'</div><div style="text-align:center;margin-top:14px">'+lnk("New here? Create account","setMode('signup')")+'</div>';
  }
  return'<div class="auth"><div class="ah"><div style="font-size:46px">🌸</div><h1>Sakhi</h1><div>Your private period and cycle companion.</div><ul><li>🗓️ Smart cycle and ovulation predictions</li><li>📝 Daily symptoms, mood and health log</li><li>🔔 Period and pill reminders</li><li>📄 Doctor-ready PDF reports</li><li>☁️ Access your data from any device</li></ul></div><div class="af"><div class="card">'+b+'</div><div class="foot">🌸 Design by <b>Pritam</b></div></div></div>';
 }
+
+/* Step 1 (name) */
+function nameSub(){var n=$("#an").value.trim();if(!n)return showErr("Please enter your name.","Next");aName=n;goAuth("dob")}
+/* Step 2 (date of birth) */
+function dobSub(){var d=$("#sd").value,m=dobMsg(d);if(m)return showErr(m,"Next");aDob=d;goAuth("email")}
+/* Step 3 (email): sends the code. Also used by forgot password (mode "forgot"). */
+function emailSub(){
+ var e=$("#se").value.trim().toLowerCase(),m=emailCheck(e);if(m)return showErr(m,"Send code");
+ if(busy)return;busy=true;$("#sb").textContent=T("Please wait…");
+ aPurpose=mode=="signup"?"signup":"reset";
+ call("requestOtp",aPurpose,e).then(function(x){
+  busy=false;if(!x.ok)return showErr(x.msg,"Send code");
+  aEmail=e;startCd(x.wait||120);
+  authErr=x.sent===false?"A code was already sent. Enter it, or wait for it to expire to get a new one.":"";
+  goAuth("otp");
+ }).catch(function(){showErr("Server error. Please try again.","Send code")})
+}
+/* Step 4 (code) */
+function otpSub(){
+ var c=$("#so").value.trim();if(!/^\d{6}$/.test(c))return showErr("Enter the 6-digit code.","Verify");
+ if(busy)return;busy=true;$("#sb").textContent=T("Please wait…");
+ call("verifyOtp",aPurpose,aEmail,c).then(function(x){
+  busy=false;if(!x.ok)return showErr(x.msg,"Verify");
+  aTicket=x.ticket;clearCd();goAuth("pw");
+ }).catch(function(){showErr("Server error. Please try again.","Verify")})
+}
+function resendOtp(){
+ if(cdLeft()>0||busy)return;busy=true;
+ call("requestOtp",aPurpose,aEmail).then(function(x){
+  busy=false;if(!x.ok)return showErr(x.msg,"Verify");
+  startCd(x.wait||120);authErr=x.sent===false?"A code was already sent. Enter it, or wait for it to expire to get a new one.":"A new code was sent to your email.";render();
+ }).catch(function(){showErr("Server error. Please try again.","Verify")})
+}
+/* Step 5 (password): sign-up creates the account, forgot password resets it */
+function pwSub(){
+ var p=$("#sp").value,c=$("#sc").value,label=mode=="signup"?"Create my account":"Reset password";
+ var pm=pwMsg(p);if(pm)return showErr(pm,label);
+ if(p!==c)return showErr("Passwords do not match.",label);
+ if(busy)return;busy=true;$("#sb").textContent=T("Please wait…");
+ if(mode=="signup"){
+  call("signup",aName,aDob,aEmail,p,aTicket).then(function(x){busy=false;if(!x.ok)return showErr(x.msg,label);aTicket="";authErr="";return setSession(x)}).catch(function(){showErr("Server error. Please try again.",label)})
+ }else{
+  call("resetPassword",aEmail,p,aTicket).then(function(x){busy=false;if(!x.ok)return showErr(x.msg,label);aTicket="";authErr="";mode="login";aStep="";render();toast("Password reset. Please sign in.")}).catch(function(){showErr("Server error. Please try again.",label)})
+ }
+}
+/* Sign in (admin: type admin as the email) */
 function loginSub(){
- if(busy)return;var m=$("#lm").value,p=$("#lp").value;
+ if(busy)return;var e=$("#lm").value.trim().toLowerCase(),p=$("#lp").value;
  function fail(x){showErr(x,"Sign in")}
- var ph=(m.trim().toLowerCase()=="admin")?"admin":phoneNorm(m);if(!ph)return fail(phoneMsg(m));
+ if(e!=="admin"){var m=emailCheck(e);if(m)return fail(m)}
  if(!p)return fail("Enter your password.");
  busy=true;$("#sb").textContent=T("Please wait…");
- call("login",ph,p).then(function(x){busy=false;if(!x.ok)return fail(x.msg);authErr="";return setSession(x)}).catch(function(){fail("Server error. Please try again.")})
+ call("login",e,p).then(function(x){busy=false;if(!x.ok)return fail(x.msg);authErr="";return setSession(x)}).catch(function(){fail("Server error. Please try again.")})
 }
-function signupSub(){
- if(busy)return;var n=$("#an").value.trim(),m=$("#sm").value,d=$("#sd").value,p=$("#sp").value,c=$("#sc").value;
- function fail(x){showErr(x,"Create my account")}
- if(!n)return fail("Please enter your name.");
- var ph=phoneNorm(m);if(!ph)return fail(phoneMsg(m));
- var dm=dobMsg(d);if(dm)return fail(dm);
- var pm=pwMsg(p);if(pm)return fail(pm);
- if(p!==c)return fail("Passwords do not match.");
- busy=true;$("#sb").textContent=T("Please wait…");
- call("signup",n,ph,d,p).then(function(x){busy=false;if(!x.ok)return fail(x.msg);authErr="";return setSession(x)}).catch(function(){fail("Server error. Please try again.")})
+/* Change password from the sign-in screen: needs the email and the current password */
+function changeSub(){
+ var e=$("#ce").value.trim().toLowerCase(),o=$("#co").value,n=$("#cn").value,c=$("#cc").value;
+ var em=emailCheck(e);if(em)return showErr(em,"Change password");
+ if(!o)return showErr("Enter your current password.","Change password");
+ var pm=pwMsg(n);if(pm)return showErr(pm,"Change password");
+ if(n!==c)return showErr("Passwords do not match.","Change password");
+ if(busy)return;busy=true;$("#sb").textContent=T("Please wait…");
+ call("changePassword",e,o,n).then(function(x){busy=false;if(!x.ok)return showErr(x.msg,"Change password");mode="login";aStep="";authErr="";render();toast("Password changed. Please sign in.")}).catch(function(){showErr("Server error. Please try again.","Change password")})
 }
 /* ---------- pregnancy chance ----------
  Per-day chance of pregnancy from ONE act of unprotected sex, relative to ovulation day
@@ -414,24 +480,30 @@ function qSel(id){return'<div class="dd"><input type="hidden" id="'+id+'" value=
 function ddT(id){var m=$("#ddm_"+id);m.hidden=!m.hidden}
 function ddP(id,i){$("#"+id).value=i;$("#ddl_"+id).textContent=T(SQ[i]);var o=$("#ddm_"+id).children;for(var k=0;k<o.length;k++)o[k].classList.toggle("on",k==i);$("#ddm_"+id).hidden=true}
 document.addEventListener("click",function(e){document.querySelectorAll(".ddl").forEach(function(m){if(!m.parentNode.contains(e.target))m.hidden=true})});
+var PG={home:0,rep:0,info:0};
+function seg(tab,labels,panels){
+ var i=Math.min(PG[tab]||0,panels.length-1);
+ return'<div class="seg">'+labels.map(function(l,k){return'<button class="'+(k==i?"on":"")+'" onclick="PG.'+tab+'='+k+';render()">'+l+'</button>'}).join("")+'</div><div class="pn-body">'+panels[i]+'</div>';
+}
 function home(A){
  var cd=A.last?diff(today,A.last)+1:0,dn=A.next?diff(A.next,today):null,phase="",tip="";
  if(A.set.has(today)){phase="Period";tip="Rest well, stay hydrated and eat iron-rich foods like spinach, lentils and eggs. A gentle walk or a warm compress can ease cramps."}
  else if(A.fer[today]||A.ovu[today]){phase="Fertile window";tip="Energy is usually higher now. Keep meals balanced with fruit, vegetables and protein."}
  else if(A.ov&&today<A.ov){phase="Follicular phase";tip="Energy builds up in this phase, a great time for exercise and new projects."}
  else if(A.last){phase="Luteal phase";tip="PMS can appear now. Cut back on caffeine and salt, and prioritise sleep."}
- var pct=A.last?Math.min(1,cd/A.avg):0,h='<div class="card hero"><svg class="ring" viewBox="0 0 130 130"><circle class="rb" cx="65" cy="65" r="54"/><circle class="rf" cx="65" cy="65" r="54" stroke-dasharray="'+(pct*339.3)+' 339.3" transform="rotate(-90 65 65)"/><text class="rn" x="65" y="68" text-anchor="middle">'+(cd||"–")+'</text><text class="rl" x="65" y="86" text-anchor="middle">CYCLE DAY</text></svg><div>';
- if(A.last)h+='<div class="mut">'+(phase||"")+'</div><div class="big">'+(dn>0?"Next period in "+dn+" day"+(dn>1?"s":""):dn==0?"Period expected today":"Period "+(-dn)+" day"+(dn<-1?"s":"")+" late")+'</div><div class="mut">Expected '+fmtL(A.next)+'</div>';
- else h+='<div class="big">Welcome 🌸</div><div class="mut">Log your first period to start getting predictions.</div>';
- h+='<div class="row" style="margin-top:12px"><button onclick="quickStart()">🩸 Period started today</button><button class="o" onclick="openDay(\''+today+'\')">📝 Log today</button></div></div></div>';
- if(A.next&&dn>=0&&dn<=3)h+='<div class="ban w">🔔 Reminder: your period is expected '+(dn?"in "+dn+" day"+(dn>1?"s":""):"today")+'. Get your essentials ready.</div>';
- if(data.pill&&!(data.logs[today]&&data.logs[today].pill))h+='<div class="ban">💊 Reminder: have you taken today’s pill or medicine? <a href="#" onclick="pillDone();return false">Mark as taken</a></div>';
- if(A.irr)h+='<div class="ban w">⚠️ Your cycles look irregular. If this continues, please consult a doctor.</div>';
- h+=sqBan()+dobBan()+chanceCard(A);h+='<div class="g2">';
- if(tip)h+='<div class="card"><h2>Today’s tip</h2><div class="mut" style="font-size:14px">'+tip+'</div></div>';
- if(A.last)h+='<div class="card"><h2>Coming up</h2><div class="mut" style="font-size:14px;line-height:2">🩸 Next period: <b>'+fmt(A.next)+'</b><br>🥚 Ovulation: <b>'+fmt(A.ov)+'</b><br>💜 Fertile window: <b>'+fmt(add(A.ov,-5))+' – '+fmt(add(A.ov,1))+'</b></div></div>';
- h+='</div><div class="stats"><div class="stat"><b>'+A.avg+'</b><span class="mut">Avg. cycle (days)</span></div><div class="stat"><b>'+A.pl+'</b><span class="mut">Avg. period (days)</span></div><div class="stat"><b>'+A.starts.length+'</b><span class="mut">Periods logged</span></div><div class="stat"><b>'+Object.keys(data.logs).length+'</b><span class="mut">Days logged</span></div></div>';
- return h;
+ var pct=A.last?Math.min(1,cd/A.avg):0;
+ var hero='<div class="card hero"><svg class="ring" viewBox="0 0 130 130"><circle class="rb" cx="65" cy="65" r="54"/><circle class="rf" cx="65" cy="65" r="54" stroke-dasharray="'+(pct*339.3)+' 339.3" transform="rotate(-90 65 65)"/><text class="rn" x="65" y="68" text-anchor="middle">'+(cd||"–")+'</text><text class="rl" x="65" y="86" text-anchor="middle">CYCLE DAY</text></svg><div>';
+ if(A.last)hero+='<div class="mut">'+(phase||"")+'</div><div class="big">'+(dn>0?"Next period in "+dn+" day"+(dn>1?"s":""):dn==0?"Period expected today":"Period "+(-dn)+" day"+(dn<-1?"s":"")+" late")+'</div><div class="mut">Expected '+fmtL(A.next)+'</div>';
+ else hero+='<div class="big">Welcome 🌸</div><div class="mut">Log your first period to start getting predictions.</div>';
+ hero+='<div class="row" style="margin-top:12px"><button onclick="quickStart()">🩸 Period started today</button><button class="o" onclick="openDay(\''+today+'\')">📝 Log today</button></div></div></div>';
+ var ban='';
+ if(A.next&&dn>=0&&dn<=3)ban+='<div class="ban w">🔔 Reminder: your period is expected '+(dn?"in "+dn+" day"+(dn>1?"s":""):"today")+'. Get your essentials ready.</div>';
+ if(data.pill&&!(data.logs[today]&&data.logs[today].pill))ban+='<div class="ban">💊 Reminder: have you taken today’s pill or medicine? <a href="#" onclick="pillDone();return false">Mark as taken</a></div>';
+ if(A.irr)ban+='<div class="ban w">⚠️ Your cycles look irregular. If this continues, please consult a doctor.</div>';
+ ban+=sqBan()+dobBan();
+ var stats='<div class="stats"><div class="stat"><b>'+A.avg+'</b><span class="mut">Avg. cycle (days)</span></div><div class="stat"><b>'+A.pl+'</b><span class="mut">Avg. period (days)</span></div><div class="stat"><b>'+A.starts.length+'</b><span class="mut">Periods logged</span></div><div class="stat"><b>'+Object.keys(data.logs).length+'</b><span class="mut">Days logged</span></div></div>';
+ var tipCards=(tip?'<div class="card"><h2>Today’s tip</h2><div class="mut" style="font-size:14px">'+tip+'</div></div>':'')+(A.last?'<div class="card"><h2>Coming up</h2><div class="mut" style="font-size:14px;line-height:2">🩸 Next period: <b>'+fmt(A.next)+'</b><br>🥚 Ovulation: <b>'+fmt(A.ov)+'</b><br>💜 Fertile window: <b>'+fmt(add(A.ov,-5))+' – '+fmt(add(A.ov,1))+'</b></div></div>':'');
+ return seg("home",["Today","Chances","Tips","Stats"],[hero+ban,chanceCard(A),tipCards||'<div class="mut">Log your first period to see tips.</div>',stats]);
 }
 function quickStart(){data.pd=data.pd.filter(function(d){return d!=today});data.pd.push(today);save();render();toast("Period start logged")}
 function pillDone(){var l=data.logs[today]||(data.logs[today]={});l.pill=true;save();render()}
@@ -493,6 +565,17 @@ function info(){
  var q=[["What is a normal cycle length?","Typically 21 to 35 days, with bleeding lasting 2 to 7 days."],["When does ovulation happen?","Usually about 14 days before the next period starts, but it varies from person to person."],["When should I see a doctor?","If periods stop for 3 months or more, bleeding is very heavy, pain is severe, or cycles are very irregular."],["How can I ease period cramps?","Try a warm compress, light exercise, plenty of water and rest. See a doctor if pain is unbearable."],["Which days are safe to have sex without getting pregnant?","No day is completely safe. The chance is lowest in the second half of the cycle after ovulation and in the first days of a regular cycle, and highest in the 2 days before ovulation and on ovulation day. Cycles vary, so use a condom or other contraception if you want to avoid pregnancy."],["When is the chance of pregnancy highest?","In studies of healthy couples, the chance is about 10% five days before ovulation, rising to about 27 to 33% in the 2 days before ovulation and on ovulation day, and close to zero after ovulation."],["How accurate are predictions?","They are estimates based on your average past cycles. The more you log, the better they get."]];
  return'<div class="g2"><div class="card"><h2>Cycle phases</h2><div class="mut" style="font-size:14px;line-height:1.9"><b>🩸 Menstrual:</b> the uterine lining sheds.<br><b>🌱 Follicular:</b> an egg matures and energy rises.<br><b>🥚 Ovulation:</b> the egg is released.<br><b>🌙 Luteal:</b> the body prepares for the next period; PMS may appear.</div></div><div class="card"><h2>Health and nutrition</h2><div class="mut" style="font-size:14px;line-height:1.9">• Iron: spinach, lentils, eggs, fish<br>• Magnesium: nuts, bananas<br>• 8 to 10 glasses of water a day<br>• Regular sleep and light exercise<br>• Limit caffeine and salt before your period</div></div></div><div class="card"><h2>Frequently asked questions</h2>'+q.map(function(x){return'<details><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'}).join("")+'</div>';
 }
+function repP(A){
+ var h=rep(A),c=h.indexOf('</div><div class="g2">');
+ if(c<0)return seg("rep",["Cycle"],[h]);
+ var a=h.indexOf('<div style="margin-top:12px">'),bb=h.indexOf('<h3>Cycle length');
+ if(bb<0||bb>c)return seg("rep",["Cycle","Health & PDF"],[h.slice(0,c)+'</div>',h.slice(c+6)]);
+ return seg("rep",["Summary","Chart","Health & PDF"],[h.slice(0,bb).replace(/<\/div>$/,'')+'</div></div>','<div class="card">'+h.slice(bb,c)+'</div>',h.slice(c+6)]);
+}
+function infoP(){
+ var h=info(),j=h.indexOf('<div class="card"><h2>Health and nutrition'),i=h.indexOf('<div class="card"><h2>Frequently asked questions');
+ return seg("info",["Phases","Nutrition","FAQ"],[h.slice(0,j)+'</div>',h.slice(j,i-6),h.slice(i)]);
+}
 function clearLogs(){if(LIVE&&!confirm(T("Clear all your period dates and daily logs? This cannot be undone.")))return;data.pd=[];data.logs={};save();render();toast("Logs cleared")}
 function delAcc(){if(!confirm(T("Delete your account and all data permanently?")))return;call("deleteAccount",tok).then(function(r){if(r.expired){toast("Session expired");return clearSess()}if(!r.ok)return toast(r.msg);clearSess();toast("Account deleted")}).catch(function(){toast("Server error. Please try again.")})}
 function logout(){call("logout",tok);closeRv();clearSess()}
@@ -535,7 +618,7 @@ function adminHTML(){
  var G=[["Under 18",function(a){return a<18}],["18–24",function(a){return a>=18&&a<25}],["25–34",function(a){return a>=25&&a<35}],["35–44",function(a){return a>=35&&a<45}],["45+",function(a){return a>=45}]].map(function(g){return[g[0],ages.filter(g[1]).length]}),gm=Math.max.apply(0,G.map(function(g){return g[1]}).concat([1]));
  var days=[];for(var i=13;i>=0;i--){var dd=add(today,-i);days.push([dd,adm.filter(function(x){return ymd(new Date(x.c))==dd}).length])}var dmx=Math.max.apply(0,days.map(function(d){return d[1]}).concat([1]));
  var kp=[[adm.length,"Total registered"],[act.length,"Active accounts"],[del.length,"Deleted accounts"],[n1,"New today"],[n7,"New in last 7 days"],[a7,"Active in last 7 days"],[avg,"Average age"],[rate+"%","Delete rate"]];
- return'<div class="main" style="padding-bottom:40px"><div class="hd"><h1>🛡️ Admin panel</h1><div class="row" style="flex:none"><button onclick="admLoad().then(function(){toast(\'Refreshed\')})">↻ Refresh</button><button onclick="logout()">Sign out</button></div></div>'+
+ return'<div class="main" style="padding-bottom:40px;display:block;overflow-y:auto"><div class="hd"><h1>🛡️ Admin panel</h1><div class="row" style="flex:none"><button onclick="admLoad().then(function(){toast(\'Refreshed\')})">↻ Refresh</button><button onclick="logout()">Sign out</button></div></div>'+
  '<div class="kp">'+kp.map(function(k){return'<div><b>'+k[0]+'</b><small>'+k[1]+'</small></div>'}).join("")+'</div>'+
  '<div class="g2"><div class="card"><h2>Sign-ups, last 14 days</h2><div class="mini">'+days.map(function(d){return'<div style="height:'+Math.round(d[1]/dmx*100)+'%">'+(d[1]?'<span>'+d[1]+'</span>':'')+'</div>'}).join("")+'</div><div class="mlab">'+days.map(function(d){return'<span>'+pd(d[0]).getDate()+'</span>'}).join("")+'</div></div>'+
  '<div class="card"><h2>Age groups (active accounts)</h2>'+G.map(function(g){return'<div class="sb"><span>'+g[0]+'</span><em><i style="width:'+Math.round(g[1]/gm*100)+'%"></i></em><b>'+g[1]+'</b></div>'}).join("")+'</div></div>'+
@@ -549,7 +632,7 @@ var CATS=[["profile","👤","Profile"],["pref","🎨","Preferences"],["priv","�
 function setStab(k){stab=k;render()}
 function settings(){
  var b="";
- if(stab=="profile")b='<div class="card"><h2>Profile</h2><label>Full name</label><input id="pn" autocomplete="name" maxlength="60" value="'+esc(me.name)+'"><label>Mobile number</label><input id="pe" type="text" value="'+esc(me.phone)+'" readonly><div class="hint">Your mobile number. It cannot be changed.</div><label>Date of birth</label><input id="pb" type="date" min="1920-01-01" max="'+today+'" autocomplete="bday" value="'+esc(me.dob||"")+'"><div class="hint">'+WHYDOB+'</div><div class="row" style="margin-top:14px"><button class="p" onclick="saveProfile()">Save changes</button><button onclick="logout()">Sign out</button></div></div>';
+ if(stab=="profile")b='<div class="card"><h2>Profile</h2><label>Full name</label><input id="pn" autocomplete="name" maxlength="60" value="'+esc(me.name)+'"><label>Email</label><input id="pe" type="text" value="'+esc(me.email)+'" readonly><div class="hint">Your email address. It cannot be changed.</div><label>Date of birth</label><input id="pb" type="date" min="1920-01-01" max="'+today+'" autocomplete="bday" value="'+esc(me.dob||"")+'"><div class="hint">'+WHYDOB+'</div><div class="row" style="margin-top:8px"><button class="p" onclick="saveProfile()">Save changes</button><button onclick="logout()">Sign out</button></div></div>';
  else if(stab=="pref")b='<div class="card"><h2>Preferences</h2><label class="ck"><input type="checkbox" '+(data.pill?"checked":"")+' onchange="data.pill=this.checked;save()">Daily pill / medicine reminder</label></div>';
  else b='<div class="card"><h2>Privacy and data</h2><p class="mut">Your data is tied to your account, protected by your password (stored only as a salted hash) and stored encrypted on the server. Only you can see it.</p><div class="row"><button class="dg" onclick="clearLogs()">Clear all logs</button></div><h3>Delete account</h3><div class="mut" style="font-size:13px">This removes your account and all your data from the server for good.</div><div style="margin-top:10px"><button class="dg" onclick="delAcc()">🗑️ Delete account permanently</button></div></div>';
  return'<div class="catbar">'+CATS.map(function(c){return'<button class="chip'+(stab==c[0]?" on":"")+'" onclick="setStab(\''+c[0]+'\')">'+c[1]+' '+c[2]+'</button>'}).join("")+'</div>'+b}
@@ -581,7 +664,7 @@ function pdf(){
  var tiles=[[A.avg,"Average cycle (days)"],[A.pl,"Average period (days)"],[A.starts.length,"Periods logged"],[A.next?fmt(A.next):"–","Next period"],[S.sleep?S.sleep+" h":"–","Avg. sleep"],[S.water?S.water+" glasses":"–","Avg. water"]];
  var h='<div class="paper"><div class="rfr"><i>✿</i><i>✿</i><i>✿</i><i>✿</i></div><table class="pg"><thead><tr><td><div class="sp"></div></td></tr></thead><tfoot><tr><td><div class="sp"></div></td></tr></tfoot><tbody><tr><td><div class="pad">'+
  '<div class="ph"><div><h1>🌸 Sakhi</h1><div style="font-size:14px;font-weight:600">Period and Cycle Health Report</div><small>Doctor-ready summary of your cycles, symptoms and daily logs</small></div><div class="ro">Report ID<br><b style="font-size:12px">'+id+'</b><br>Generated on '+fmtL(today)+'</div></div>'+
- '<div class="pc"><div><b>Name</b><span>'+esc(me.name)+'</span></div><div><b>Age</b><span>'+(A.ag!=null?A.ag+" years":"–")+'</span></div><div><b>Mobile</b><span>'+esc(me.phone)+'</span></div></div>'+
+ '<div class="pc"><div><b>Name</b><span>'+esc(me.name)+'</span></div><div><b>Age</b><span>'+(A.ag!=null?A.ag+" years":"–")+'</span></div><div><b>Email</b><span style="font-size:11px;word-break:break-all">'+esc(me.email)+'</span></div></div>'+
  '<h2>Summary</h2><div class="pt">'+tiles.map(function(t){return'<div><b>'+t[0]+'</b><small>'+t[1]+'</small></div>'}).join("")+'</div>';
  h+=A.irr?'<div class="pn w"><b>Note:</b> cycles appear irregular for your age group (typical '+A.lo+'–'+A.hi+' days).</div>':(A.cyc.length>=2?'<div class="pn o">✓ Cycles look fairly regular (typical range for your age: '+A.lo+'–'+A.hi+' days).</div>':'<div class="pn i">Log at least 3 periods to detect irregular cycles.</div>');
  if(A.cyc.length)h+='<h2>Cycle length trend</h2>'+cycChart(A);
