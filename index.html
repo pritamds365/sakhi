@@ -169,7 +169,6 @@ textarea.ex{height:110px;font-size:11px;font-family:monospace}
 <div id="app"></div>
 <div id="rp"></div>
 <div id="toast"></div>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 var $=function(s){return document.querySelector(s)};
 var DAY=86400000,MN=["January","February","March","April","May","June","July","August","September","October","November","December"],WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -183,7 +182,7 @@ function fmt(s){var d=pd(s);return MN[d.getMonth()].slice(0,3)+" "+d.getDate()}
 function fmtL(s){var d=pd(s);return d.getDate()+" "+MN[d.getMonth()]+" "+d.getFullYear()}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function rnd(){return Array.from(crypto.getRandomValues(new Uint8Array(16))).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
-var lang=ls.get("pt_lang","en");
+var lang="en";
 var MB=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"],MS=["জানু","ফেব্রু","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টে","অক্টো","নভে","ডিসে"];
 var BN={"Your private period and cycle companion.":"আপনার ব্যক্তিগত পিরিয়ড ও সাইকেল সঙ্গী।","Smart cycle and ovulation predictions":"স্মার্ট সাইকেল ও ওভুলেশন পূর্বাভাস","Daily symptoms, mood and health log":"প্রতিদিনের লক্ষণ, মুড ও স্বাস্থ্য লগ","Period and pill reminders":"পিরিয়ড ও পিলের রিমাইন্ডার","Doctor-ready PDF reports":"ডাক্তারকে দেখানোর PDF রিপোর্ট","Access your data from any device":"যেকোনো ডিভাইস থেকে আপনার ডেটা দেখুন",
 "Demo mode: data stays in this browser. Set API_URL to store data on your server for every device.":"ডেমো মোড: ডেটা শুধু এই ব্রাউজারে থাকে। সব ডিভাইসে পেতে সার্ভার সংযোগ করুন।",
@@ -245,6 +244,7 @@ var PT2=[[/^Did you mean ([\s\S]*)\?$/,"আপনি কি $1 বোঝাত�
 PT2.forEach(function(x){PT.unshift(x)});
 Object.assign(BN,{"Saved on this phone":"এই ফোনে সেভ আছে"});
 Object.assign(BN,{"Welcome":"স্বাগতম","Connection problem":"সংযোগে সমস্যা","Could not reach the server. You are still signed in. Check your internet and try again.":"সার্ভারে সংযোগ হয়নি। আপনি এখনও সাইন ইন আছেন। ইন্টারনেট দেখে আবার চেষ্টা করুন।","Try again":"আবার চেষ্টা করুন","Choose your Google account to sign in. New here? Your account is created right after, no password needed.":"সাইন ইন করতে আপনার Google অ্যাকাউন্ট বেছে নিন। নতুন হলে এরপরই অ্যাকাউন্ট খোলা হবে, পাসওয়ার্ড লাগবে না।","Admin login":"অ্যাডমিন লগইন","Almost done":"প্রায় শেষ","Signed in with Google. Tell us your name and date of birth to create your account.":"Google দিয়ে সাইন ইন হয়েছে। অ্যাকাউন্ট খুলতে আপনার নাম ও জন্মতারিখ দিন।","Google account":"Google অ্যাকাউন্ট","Google account email":"Google অ্যাকাউন্টের ইমেইল","← Use a different Google account":"← অন্য Google অ্যাকাউন্ট ব্যবহার করুন","← Back":"← ফিরে যান","Setup needed: paste your Web app URL (API_URL) and Google Client ID in index.html.":"সেটআপ বাকি: index.html এ Web app URL (API_URL) ও Google Client ID বসান।","Your Google account email. It cannot be changed.":"আপনার Google অ্যাকাউন্টের ইমেইল। এটি বদলানো যায় না।","Your data is tied to your Google account and stored encrypted on the server. Only you can see it.":"আপনার ডেটা আপনার Google অ্যাকাউন্টের সাথে যুক্ত এবং সার্ভারে এনক্রিপ্ট করা অবস্থায় থাকে। শুধু আপনিই দেখতে পারেন।","This removes your account and all your data from the server for good.":"এতে আপনার অ্যাকাউন্ট ও সব ডেটা সার্ভার থেকে চিরতরে মুছে যাবে।","Enter your email.":"ইমেইল দিন।","Google sign-in failed. Please try again.":"Google সাইন ইন হয়নি। আবার চেষ্টা করুন।","Google sign-in expired. Please choose your account again.":"Google সাইন ইনের সময় শেষ। আবার অ্যাকাউন্ট বেছে নিন।","Google sign-in is not set up on the server yet.":"সার্ভারে Google সাইন ইন এখনো সেট করা হয়নি।","This Google account has no verified email.":"এই Google অ্যাকাউন্টে ভেরিফায়েড ইমেইল নেই।"});
+Object.assign(BN,{"Mobile number":"মোবাইল নম্বর","Mobile":"মোবাইল","Enter your mobile number.":"আপনার মোবাইল নম্বর দিন।","Enter a valid mobile number (digits only, 10 to 15 digits).":"সঠিক মোবাইল নম্বর দিন (শুধু সংখ্যা, ১০ থেকে ১৫টি)।","Password (numbers only, min. 6 digits)":"পাসওয়ার্ড (শুধু সংখ্যা, কমপক্ষে ৬টি)","Password must be at least 6 digits.":"পাসওয়ার্ড কমপক্ষে ৬টি সংখ্যার হতে হবে।","Password must be at least 6 digits (numbers only).":"পাসওয়ার্ড কমপক্ষে ৬টি সংখ্যার হতে হবে (শুধু সংখ্যা)।","Password can contain numbers only.":"পাসওয়ার্ডে শুধু সংখ্যা ব্যবহার করুন।","An account with this mobile number already exists.":"এই মোবাইল নম্বরে আগেই অ্যাকাউন্ট আছে।","Incorrect mobile number or password.":"মোবাইল নম্বর বা পাসওয়ার্ড ভুল।","Already have an account? Sign in":"আগে থেকেই অ্যাকাউন্ট আছে? সাইন ইন করুন","New here? Create account":"নতুন? অ্যাকাউন্ট খুলুন","Sign in with your mobile number and password.":"মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে সাইন ইন করুন।","Enter your details and choose a password. No Google or email account needed.":"তথ্য দিন ও একটি পাসওয়ার্ড বেছে নিন। Google বা ইমেইল অ্যাকাউন্ট লাগবে না।","Your mobile number. It cannot be changed.":"আপনার মোবাইল নম্বর। এটি বদলানো যায় না।"});
 function dates(s){MN.forEach(function(m,i){s=s.replace(new RegExp("\\b"+m+"\\b","g"),MB[i])});
  return s.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})\b/g,function(x,m,d){return MS[MN.map(function(z){return z.slice(0,3)}).indexOf(m)]+" "+d})}
 function T(s){s=String(s);if(lang!=="bn")return s;var m=s.match(/^(\s*[^A-Za-z0-9\s]*\s*)([\s\S]*?)(\s*)$/),k=m[2];if(!k)return s;
@@ -256,18 +256,17 @@ function tr(root){if(lang!=="bn"||!root)return;var w=document.createTreeWalker(r
  L.forEach(function(x){var v=T(x.nodeValue);if(v!==x.nodeValue)x.nodeValue=v})}
 function langBtns(){return["en","bn"].map(function(l){return'<button class="chip'+(lang==l?" on":"")+'" onclick="setLang(\''+l+'\')">'+(l=="en"?"English":"বাংলা")+'</button>'}).join("")}
 function setLang(v){lang=v;ls.set("pt_lang",v);if(data&&tok){data.lang=v;save()}render()}
-function applyLang(){if(data&&(data.lang==="bn"||data.lang==="en")&&data.lang!==lang){lang=data.lang;ls.set("pt_lang",lang)}}
+function applyLang(){lang="en"}
 function toast(t){var e=$("#toast");e.textContent=T(t);e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},2800)}
-/* Paste your Apps Script Web app URL (ends with /exec) and your Google OAuth Client ID here. Same Client ID as in Code.gs. */
+/* Paste your Apps Script Web app URL (ends with /exec) here. */
 var API_URL="https://script.google.com/macros/s/AKfycbwzSTkD_gvhVLjvIfeqytyUjWkqZGPP_WF29I4Ihe5bYqz6cE7pUneZzBJEf-5RTKJc/exec";
-var GOOGLE_CLIENT_ID="10759878663-9ufuks5chsaiojn2323k47832s8e3m02.apps.googleusercontent.com";
 var LIVE=true;
-function setupOk(){return API_URL.indexOf("PASTE_")!==0&&GOOGLE_CLIENT_ID.indexOf("PASTE_")!==0}
+function setupOk(){return API_URL.indexOf("PASTE_")!==0}
 function call(fn){var a=[].slice.call(arguments,1);
  return fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:a})}).then(function(r){return r.json()})}
 var stab="profile",adm=null,aflt="all",aq="",today=ymd(new Date()),tok=ls.get("pt_tok",null),me=null,data=null,tab="home",cm=new Date(),mode="login",busy=false,authErr="",loading=!!tok;
 cm.setDate(1);
-function setSession(r){tok=r.token;ls.set("pt_tok",tok);me={name:r.name,email:r.email};return call("loadData",tok).then(function(x){if(x.admin||r.admin){me.admin=true;data=parse("");adm=null;render();return admLoad()}me.hasSq=!!x.hasSq;me.dob=x.dob||"";data=parse(x.data);applyLang();tab="home";stab="profile";render()})}
+function setSession(r){tok=r.token;ls.set("pt_tok",tok);me={name:r.name,phone:r.phone};return call("loadData",tok).then(function(x){if(x.admin||r.admin){me.admin=true;data=parse("");adm=null;render();return admLoad()}me.hasSq=!!x.hasSq;me.dob=x.dob||"";data=parse(x.data);applyLang();tab="home";stab="profile";render()})}
 function parse(s){var d=null;try{d=s?JSON.parse(s):null}catch(e){}d=d||{};return{pd:d.pd||[],logs:d.logs||{},pill:!!d.pill,lang:d.lang}}
 function clearSess(){tok=null;me=null;data=null;adm=null;stab="profile";mode="login";ls.del("pt_tok");render()}
 var loadFail=false;
@@ -279,7 +278,7 @@ function init(){
 function loadMe(){
  call("loadData",tok).then(function(r){
   loading=false;loadFail=false;
-  if(r.ok){if(r.token){tok=r.token;ls.set("pt_tok",tok)}me={name:r.name,email:r.email,dob:r.dob||"",admin:!!r.admin};data=parse(r.data);applyLang();if(me.admin)admLoad()}
+  if(r.ok){if(r.token){tok=r.token;ls.set("pt_tok",tok)}me={name:r.name,phone:r.phone||"",dob:r.dob||"",admin:!!r.admin};data=parse(r.data);applyLang();if(me.admin)admLoad()}
   else if(r.expired){tok=null;ls.del("pt_tok")}
   else loadFail=true;
   render()
@@ -305,7 +304,7 @@ function an(){
  var rg=rc.length>=2?Math.max.apply(0,rc)-Math.min.apply(0,rc):0,u=rc.length>=3?Math.min(7,Math.max(2,Math.ceil(rg/2))):4;
  return{set:set,starts:starts,cyc:cyc,runs:runs,avg:avg,pl:pl,last:last,pred:pred,fer:fer,ovu:ovu,next:next,ov:ov,irr:irr,u:u,ag:ag,lo:lo,hi:hi}
 }
-function render(){var m=$(".main"),y=m?m.scrollTop:0;render0();document.documentElement.lang=lang;tr($("#app"));var n=$(".main");if(n&&y)n.scrollTop=y;gTry=0;gBtn()}
+function render(){var m=$(".main"),y=m?m.scrollTop:0;render0();document.documentElement.lang=lang;tr($("#app"));var n=$(".main");if(n&&y)n.scrollTop=y;}
 function render0(){
  var a=$("#app");
  if(loading){a.innerHTML='<div class="auth"><div class="af"><div class="big">🌸 Loading…</div></div></div>';return}
@@ -333,52 +332,52 @@ var fgQ=null,fgEmail="";
 function nrm(a){return String(a||"").trim().toLowerCase().replace(/\s+/g," ")}
 function sqOpts(){return SQ.map(function(q,i){return'<option value="'+i+'">'+q+'</option>'}).join("")}
 function sqBan(){return''}
-var gCred="",gEmail="",gName="",gReady=false,gTry=0;
+var gTry=0;
+function showErr(m,btn){authErr=m;busy=false;var x=$("#aerr");if(x)x.textContent=T(m);var b=$("#sb");if(b)b.textContent=T(btn)}
+function setMode(m){mode=m;authErr="";busy=false;render()}
+function authBack(){setMode("login")}
+/* Mobile number: digits only. Spaces, dashes and brackets are ignored. 10 to 15 digits. */
+function phoneNorm(v){var s=String(v||"").replace(/[\s\-()]/g,"");if(s.charAt(0)=="+")s=s.slice(1);return/^\d{10,15}$/.test(s)?s:""}
+function phoneMsg(v){return String(v||"").trim()?"Enter a valid mobile number (digits only, 10 to 15 digits).":"Enter your mobile number."}
+/* Password: numbers only, minimum 6 digits. */
+function pwMsg(p){if(!p)return"Enter your password.";if(!/^\d+$/.test(p))return"Password can contain numbers only.";if(p.length<6)return"Password must be at least 6 digits.";return""}
+function digitsOnly(el){el.value=el.value.replace(/\D/g,"")}
 function authHTML(){
  var b;
- if(mode=="setup"){
-  b='<h2>Almost done</h2><div class="mut" style="font-size:13px">Signed in with Google. Tell us your name and date of birth to create your account.</div><label>Google account</label><input type="text" value="'+esc(gEmail)+'" readonly><label>Full name</label><input id="an" autocomplete="name" maxlength="60" value="'+esc(gName)+'"><label>Date of birth</label><input id="ab" type="date" min="1920-01-01" max="'+today+'" autocomplete="bday" onkeydown="if(event.key==\'Enter\')finishSignup()"><div class="hint">'+WHYDOB+'</div><div class="err" id="aerr">'+esc(authErr)+'</div><button class="p w" id="sb" onclick="finishSignup()">Create my account</button><div style="text-align:center;margin-top:14px"><a href="#" class="lk" onclick="authBack();return false">← Use a different Google account</a></div>';
- }else if(mode=="admin"){
-  b='<h2>Admin login</h2><label>Email</label><input id="ae" type="text" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username"><label>Password</label><input id="ap" type="password" autocomplete="current-password" onkeydown="if(event.key==\'Enter\')adminSub()"><div class="err" id="aerr">'+esc(authErr)+'</div><button class="p w" id="sb" onclick="adminSub()">Sign in</button><div style="text-align:center;margin-top:14px"><a href="#" class="lk" onclick="authBack();return false">← Back</a></div>';
+ if(mode=="signup"){
+  b='<h2>Create account</h2><div class="mut" style="font-size:13px">Enter your details and choose a password. No Google or email account needed.</div>'+
+   '<label>Full name</label><input id="an" autocomplete="name" maxlength="60" onkeydown="if(event.key==\'Enter\')signupSub()">'+
+   '<label>Mobile number</label><input id="sm" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" oninput="digitsOnly(this)" onkeydown="if(event.key==\'Enter\')signupSub()">'+
+   '<label>Date of birth</label><input id="sd" type="date" min="1920-01-01" max="'+today+'" autocomplete="bday">'+
+   '<label>Password (numbers only, min. 6 digits)</label><input id="sp" type="password" inputmode="numeric" autocomplete="new-password" maxlength="32" oninput="digitsOnly(this)" onkeydown="if(event.key==\'Enter\')signupSub()">'+
+   '<label>Confirm password</label><input id="sc" type="password" inputmode="numeric" autocomplete="new-password" maxlength="32" oninput="digitsOnly(this)" onkeydown="if(event.key==\'Enter\')signupSub()">'+
+   '<div class="err" id="aerr">'+esc(authErr)+'</div><button class="p w" id="sb" onclick="signupSub()">Create my account</button><div style="text-align:center;margin-top:14px"><a href="#" class="lk" onclick="setMode(\'login\');return false">Already have an account? Sign in</a></div>';
  }else{
-  b='<h2>Welcome</h2><div class="mut" style="font-size:13px">Choose your Google account to sign in. New here? Your account is created right after, no password needed.</div><div id="gbtn" style="display:flex;justify-content:center;margin:18px 0 6px;min-height:44px"></div>'+(setupOk()?'':'<div class="demo">Setup needed: paste your Web app URL (API_URL) and Google Client ID in index.html.</div>')+'<div class="err" id="aerr">'+esc(authErr)+'</div>';
+  b='<h2>Sign in</h2><div class="mut" style="font-size:13px">Sign in with your mobile number and password.</div>'+
+   '<label>Mobile number</label><input id="lm" type="tel" inputmode="numeric" autocomplete="username" maxlength="20" onkeydown="if(event.key==\'Enter\')loginSub()">'+
+   '<label>Password</label><input id="lp" type="password" inputmode="numeric" autocomplete="current-password" maxlength="32" oninput="digitsOnly(this)" onkeydown="if(event.key==\'Enter\')loginSub()">'+
+   '<div class="err" id="aerr">'+esc(authErr)+'</div><button class="p w" id="sb" onclick="loginSub()">Sign in</button><div style="text-align:center;margin-top:14px"><a href="#" class="lk" onclick="setMode(\'signup\');return false">New here? Create account</a></div>';
  }
- return'<div class="auth"><div class="ah"><div style="font-size:46px">🌸</div><h1>Sakhi</h1><div>Your private period and cycle companion.</div><ul><li>🗓️ Smart cycle and ovulation predictions</li><li>📝 Daily symptoms, mood and health log</li><li>🔔 Period and pill reminders</li><li>📄 Doctor-ready PDF reports</li><li>☁️ Access your data from any device</li></ul></div><div class="af"><div class="chips">'+langBtns()+'</div><div class="card">'+b+'</div><div class="foot">🌸 Design by <b onclick="mode=\'admin\';authErr=\'\';render()" style="cursor:pointer">Pritam</b></div></div></div>';
+ return'<div class="auth"><div class="ah"><div style="font-size:46px">🌸</div><h1>Sakhi</h1><div>Your private period and cycle companion.</div><ul><li>🗓️ Smart cycle and ovulation predictions</li><li>📝 Daily symptoms, mood and health log</li><li>🔔 Period and pill reminders</li><li>📄 Doctor-ready PDF reports</li><li>☁️ Access your data from any device</li></ul></div><div class="af"><div class="card">'+b+'</div><div class="foot">🌸 Design by <b>Pritam</b></div></div></div>';
 }
-function showErr(m,btn){authErr=m;busy=false;var x=$("#aerr");if(x)x.textContent=T(m);var b=$("#sb");if(b)b.textContent=T(btn)}
-/* Google sign-in: the button opens the device's account chooser. */
-function gBtn(){
- var el=$("#gbtn");if(!el||!setupOk())return;
- if(!(window.google&&google.accounts&&google.accounts.id)){if(gTry++<40)setTimeout(gBtn,250);return}
- if(!gReady){google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:gCb,auto_select:false,cancel_on_tap_outside:true});gReady=true}
- el.innerHTML="";
- google.accounts.id.renderButton(el,{type:"standard",theme:"outline",size:"large",shape:"pill",text:"continue_with",logo_alignment:"left",locale:lang==="bn"?"bn":"en",width:Math.max(200,Math.min(320,el.clientWidth||300))})
+function loginSub(){
+ if(busy)return;var m=$("#lm").value,p=$("#lp").value;
+ function fail(x){showErr(x,"Sign in")}
+ var ph=(m.trim().toLowerCase()=="admin")?"admin":phoneNorm(m);if(!ph)return fail(phoneMsg(m));
+ if(!p)return fail("Enter your password.");
+ busy=true;$("#sb").textContent=T("Please wait…");
+ call("login",ph,p).then(function(x){busy=false;if(!x.ok)return fail(x.msg);authErr="";return setSession(x)}).catch(function(){fail("Server error. Please try again.")})
 }
-function gCb(r){
- if(busy||!r||!r.credential)return;busy=true;authErr="";
- var g=$("#gbtn");if(g)g.style.opacity=".5";
- call("googleLogin",r.credential).then(function(x){
-  busy=false;
-  if(!x.ok){authErr=x.msg;return render()}
-  if(x.needSignup){gCred=r.credential;gEmail=x.email;gName=x.name||"";mode="setup";authErr="";return render()}
-  authErr="";return setSession(x)
- }).catch(function(){busy=false;authErr="Server error. Please try again.";render()})
-}
-function authBack(){mode="login";authErr="";gCred="";busy=false;render()}
-function finishSignup(){
- if(busy)return;var n=$("#an").value.trim(),b=$("#ab").value;
- function fail(m){showErr(m,"Create my account")}
+function signupSub(){
+ if(busy)return;var n=$("#an").value.trim(),m=$("#sm").value,d=$("#sd").value,p=$("#sp").value,c=$("#sc").value;
+ function fail(x){showErr(x,"Create my account")}
  if(!n)return fail("Please enter your name.");
- var dm=dobMsg(b);if(dm)return fail(dm);
+ var ph=phoneNorm(m);if(!ph)return fail(phoneMsg(m));
+ var dm=dobMsg(d);if(dm)return fail(dm);
+ var pm=pwMsg(p);if(pm)return fail(pm);
+ if(p!==c)return fail("Passwords do not match.");
  busy=true;$("#sb").textContent=T("Please wait…");
- call("register",gCred,n,b).then(function(x){busy=false;if(!x.ok)return fail(x.msg);authErr="";gCred="";return setSession(x)}).catch(function(){fail("Server error. Please try again.")})
-}
-function adminSub(){
- if(busy)return;var e=$("#ae").value.trim().toLowerCase(),p=$("#ap").value;
- function fail(m){showErr(m,"Sign in")}
- if(!e)return fail("Enter your email.");if(!p)return fail("Enter your password.");
- busy=true;$("#sb").textContent=T("Please wait…");
- call("adminLogin",e,p).then(function(x){busy=false;if(!x.ok)return fail(x.msg);authErr="";return setSession(x)}).catch(function(){fail("Server error. Please try again.")})
+ call("signup",n,ph,d,p).then(function(x){busy=false;if(!x.ok)return fail(x.msg);authErr="";return setSession(x)}).catch(function(){fail("Server error. Please try again.")})
 }
 /* ---------- pregnancy chance ----------
  Per-day chance of pregnancy from ONE act of unprotected sex, relative to ovulation day
@@ -496,7 +495,7 @@ function info(){
 }
 function clearLogs(){if(LIVE&&!confirm(T("Clear all your period dates and daily logs? This cannot be undone.")))return;data.pd=[];data.logs={};save();render();toast("Logs cleared")}
 function delAcc(){if(!confirm(T("Delete your account and all data permanently?")))return;call("deleteAccount",tok).then(function(r){if(r.expired){toast("Session expired");return clearSess()}if(!r.ok)return toast(r.msg);clearSess();toast("Account deleted")}).catch(function(){toast("Server error. Please try again.")})}
-function logout(){call("logout",tok);try{google.accounts.id.disableAutoSelect()}catch(e){}closeRv();clearSess()}
+function logout(){call("logout",tok);closeRv();clearSess()}
 /* ---------- strict email + date of birth + age ---------- */
 var TYPO={"gmial.com":"gmail.com","gmal.com":"gmail.com","gamil.com":"gmail.com","gmail.con":"gmail.com","gmail.co":"gmail.com","gmail.cm":"gmail.com","gmaill.com":"gmail.com","gnail.com":"gmail.com","gmeil.com":"gmail.com","yaho.com":"yahoo.com","yahooo.com":"yahoo.com","yahoo.con":"yahoo.com","hotmial.com":"hotmail.com","hotmal.com":"hotmail.com","hotmail.con":"hotmail.com","outlok.com":"outlook.com","outlook.con":"outlook.com"};
 function emailMsg(e){
@@ -550,9 +549,9 @@ var CATS=[["profile","👤","Profile"],["pref","🎨","Preferences"],["priv","�
 function setStab(k){stab=k;render()}
 function settings(){
  var b="";
- if(stab=="profile")b='<div class="card"><h2>Profile</h2><label>Full name</label><input id="pn" autocomplete="name" maxlength="60" value="'+esc(me.name)+'"><label>Google account email</label><input id="pe" type="text" value="'+esc(me.email)+'" readonly><div class="hint">Your Google account email. It cannot be changed.</div><label>Date of birth</label><input id="pb" type="date" min="1920-01-01" max="'+today+'" autocomplete="bday" value="'+esc(me.dob||"")+'"><div class="hint">'+WHYDOB+'</div><div class="row" style="margin-top:14px"><button class="p" onclick="saveProfile()">Save changes</button><button onclick="logout()">Sign out</button></div></div>';
- else if(stab=="pref")b='<div class="card"><h2>Preferences</h2><label class="ck"><input type="checkbox" '+(data.pill?"checked":"")+' onchange="data.pill=this.checked;save()">Daily pill / medicine reminder</label><label style="margin-top:14px">Language</label><div class="chips">'+langBtns()+'</div></div>';
- else b='<div class="card"><h2>Privacy and data</h2><p class="mut">Your data is tied to your Google account and stored encrypted on the server. Only you can see it.</p><div class="row"><button class="dg" onclick="clearLogs()">Clear all logs</button></div><h3>Delete account</h3><div class="mut" style="font-size:13px">This removes your account and all your data from the server for good.</div><div style="margin-top:10px"><button class="dg" onclick="delAcc()">🗑️ Delete account permanently</button></div></div>';
+ if(stab=="profile")b='<div class="card"><h2>Profile</h2><label>Full name</label><input id="pn" autocomplete="name" maxlength="60" value="'+esc(me.name)+'"><label>Mobile number</label><input id="pe" type="text" value="'+esc(me.phone)+'" readonly><div class="hint">Your mobile number. It cannot be changed.</div><label>Date of birth</label><input id="pb" type="date" min="1920-01-01" max="'+today+'" autocomplete="bday" value="'+esc(me.dob||"")+'"><div class="hint">'+WHYDOB+'</div><div class="row" style="margin-top:14px"><button class="p" onclick="saveProfile()">Save changes</button><button onclick="logout()">Sign out</button></div></div>';
+ else if(stab=="pref")b='<div class="card"><h2>Preferences</h2><label class="ck"><input type="checkbox" '+(data.pill?"checked":"")+' onchange="data.pill=this.checked;save()">Daily pill / medicine reminder</label></div>';
+ else b='<div class="card"><h2>Privacy and data</h2><p class="mut">Your data is tied to your account, protected by your password (stored only as a salted hash) and stored encrypted on the server. Only you can see it.</p><div class="row"><button class="dg" onclick="clearLogs()">Clear all logs</button></div><h3>Delete account</h3><div class="mut" style="font-size:13px">This removes your account and all your data from the server for good.</div><div style="margin-top:10px"><button class="dg" onclick="delAcc()">🗑️ Delete account permanently</button></div></div>';
  return'<div class="catbar">'+CATS.map(function(c){return'<button class="chip'+(stab==c[0]?" on":"")+'" onclick="setStab(\''+c[0]+'\')">'+c[1]+' '+c[2]+'</button>'}).join("")+'</div>'+b}
 function saveProfile(){
  var nm=$("#pn").value.trim(),bd=$("#pb").value;
@@ -582,7 +581,7 @@ function pdf(){
  var tiles=[[A.avg,"Average cycle (days)"],[A.pl,"Average period (days)"],[A.starts.length,"Periods logged"],[A.next?fmt(A.next):"–","Next period"],[S.sleep?S.sleep+" h":"–","Avg. sleep"],[S.water?S.water+" glasses":"–","Avg. water"]];
  var h='<div class="paper"><div class="rfr"><i>✿</i><i>✿</i><i>✿</i><i>✿</i></div><table class="pg"><thead><tr><td><div class="sp"></div></td></tr></thead><tfoot><tr><td><div class="sp"></div></td></tr></tfoot><tbody><tr><td><div class="pad">'+
  '<div class="ph"><div><h1>🌸 Sakhi</h1><div style="font-size:14px;font-weight:600">Period and Cycle Health Report</div><small>Doctor-ready summary of your cycles, symptoms and daily logs</small></div><div class="ro">Report ID<br><b style="font-size:12px">'+id+'</b><br>Generated on '+fmtL(today)+'</div></div>'+
- '<div class="pc"><div><b>Name</b><span>'+esc(me.name)+'</span></div><div><b>Age</b><span>'+(A.ag!=null?A.ag+" years":"–")+'</span></div><div><b>Email</b><span style="font-size:11px;word-break:break-all">'+esc(me.email)+'</span></div></div>'+
+ '<div class="pc"><div><b>Name</b><span>'+esc(me.name)+'</span></div><div><b>Age</b><span>'+(A.ag!=null?A.ag+" years":"–")+'</span></div><div><b>Mobile</b><span>'+esc(me.phone)+'</span></div></div>'+
  '<h2>Summary</h2><div class="pt">'+tiles.map(function(t){return'<div><b>'+t[0]+'</b><small>'+t[1]+'</small></div>'}).join("")+'</div>';
  h+=A.irr?'<div class="pn w"><b>Note:</b> cycles appear irregular for your age group (typical '+A.lo+'–'+A.hi+' days).</div>':(A.cyc.length>=2?'<div class="pn o">✓ Cycles look fairly regular (typical range for your age: '+A.lo+'–'+A.hi+' days).</div>':'<div class="pn i">Log at least 3 periods to detect irregular cycles.</div>');
  if(A.cyc.length)h+='<h2>Cycle length trend</h2>'+cycChart(A);
